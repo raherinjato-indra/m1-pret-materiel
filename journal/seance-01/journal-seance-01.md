@@ -140,9 +140,9 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
+- **Une notion maintenant claire** : structure general HTML, Bootstrap et initiation Tailwind
+- **Une notion encore floue** : Tailwind plus pousse 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
 - **Part du travail assistée par l'IA** (estimation en %) : 0 
 - **Question à poser en début de séance 2** :
 
