@@ -6,6 +6,11 @@
   <title>Équipements | Prêt de matériel</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link href="css/style.css" rel="stylesheet">
+  <style type="text/tailwindcss">
+  @layer components {
+	 .lien { @apply block py-2 text-gray-400 hover:text-white; }
+  }
+  </style>
 </head>
 <body>
 
@@ -17,7 +22,7 @@
 		  <path fill-rule="evenodd" d="M2.5 11.5A.5.5 0 0 1 3 11h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4A.5.5 0 0 1 3 3h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"></path>
 		</svg>
       </button>
-        <ul id="menu" class="hidden w-full md:block md:w-auto">
+        <ul id="menu" class="hidden w-full md:flex md:w-auto md:gap-4">
 		  <li><a class="lien" href="index.html">Accueil</a></li>
 		  <li><a class="lien" href="liste.html">Équipements</a></li>
 		  <li><a class="lien" href="formulaire.html">Nouveau prêt</a></li>

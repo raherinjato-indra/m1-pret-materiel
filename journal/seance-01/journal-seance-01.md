@@ -4,9 +4,9 @@
 |---|---|
 | **Numéro ETU** | ETU000075 |
 | **Nom et prénom** | RAHERINJATO Indra |
-| **Date** | 22/01/2027 |
+| **Date** | 23/01/2027 |
 | **Durée réelle** | |
-| **Dépôt public** | https://github.com/raherinjato-indra/m1-pret-materiel |
+| **Dépôt public** | https://github.com/raherinjato-indra/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
 
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 1 | 3 | habiller avec Bootstrap | | |
 | 0.2 | 4 | tests et captures | | |
 | 0.5 | 5 | page détail | | |
-| | 6 | | | |
+| 2 | 6 | défis A B C D |  apprentissage tailwind  | lire la doc de tailwind |
 
 ### Questions posées par le TP
 
@@ -94,19 +94,19 @@ Aucun usage
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A,B,C,D
+- **Démarche suivie** : A: rajout bouton et javascript | B: inspecter les boutons, voir les variables sur doc bootstrap et modifier ce qui est modifiable rajouter .classe dans le fichier css pour les variables non modifiables | C: voir doc Tailwind, modifier un a un les classes petit a petit et comparer la page à chaque fois avec le code bootstrap pour avoir le rendu final | D: heberger la page car il faut etre dans http/https pour pouvoir tester et puis  verifier dans l'outil de chrome ,rajout meta description et h1 pour le formulaire pour le pb de SEO
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : A: il faut tout refaire les codes a chaque fois pour chaque page , pb de redondence de code surtout pour le header, footeur, pour tout ceux qui ne changent pas pour tout le site |B: pour du scss c'est un peu plus facile mais dans notre cas, il ne suffit pas de mettre --bs-primary: #222E76, il aussi faut redefinir dans le css la couleur de certain classe comportant le terme primary ex .btn-outline-primary s| C: certain composants sur bootstrap n'on pas l'equivalence sur tailwind ex: pas ne toggle pour le navbar mode mobile, il faut creer un script pour le faire fonctionner , remarque: ca prend du temps pour voir a chaque fois quelle classe teilwind est l'equivalent de la classe bootstrap |D: on ne peut pas enlever les codes css et javascript que l'on n'utilise pas dans bootstrap  
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
 | Critère | Bootstrap | Tailwind |
 |---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+| Nombre de classes sur la page liste | 33 | 71 alors que pas fini totalement |
+| Lisibilité du HTML | plus light | moins lisible que bootstrap |
+| Rapidité pour obtenir un premier résultat | rapide | lent |
+| Liberté de personnalisation |  | plus personalisable |
 
 ---
 
@@ -114,27 +114,27 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> <header> : header <nav>: navbar <footer>: pied de page <main> : contenu
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> pour faire savoir au navigateur quel texte appartient à quel champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> 500 px no effect puis  900 px-> taille en 1/2
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+>  container-fluid s'étend toujours sur 100% de la largeur de la fenêtre quelle que soit sa taille.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> style.css va redefinir ce qui est dans Bootstrap
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> rapidite de developpement, code plus leger diminue la redondance, standardisation du code 
 
 ---
 
@@ -143,18 +143,18 @@ Pour le défi C (Tailwind), complétez la comparaison :
 - **Une notion maintenant claire** :
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 0 
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | x |
+| Formulaire HTML | ☐ | ☐ | ☐ | x |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | x |
+| Grille Bootstrap | ☐ | ☐ | ☐ | x |
+| Tests responsive | ☐ | ☐ | ☐ | X |
 
 ---
 
