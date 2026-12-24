@@ -39,7 +39,7 @@ function dateFr(string $date): string{
 	  <?php if ($isok): ?>
 	    <div class="alert alert-success"> 
 	     <ul class="mb-0">
-           <li>Prêt envoyé</li>
+           <li><?= $isok == 'retour' ? 'Retour enregistré' : 'Prêt envoyé'?></li>
          </ul>
 	    </div>
 	  <?php endif; ?>
@@ -60,16 +60,34 @@ function dateFr(string $date): string{
 	 <?php if (!$prets): ?>
       <p class="text-secondary">Aucun prêt.</p>
      <?php else: ?>
-	  <ul>
-	  <?php foreach ($prets as $pret): ?>
-        <li>
-          <span><?= e($pret['emprunteur']) ?></span>
-          <span><?= e(dateFr($pret['date_sortie'])) ?> → <?= e(dateFr($pret['date_retour_prevue'])) ?></span>
-		  
-		  <span> <?= $pret['date_retour_effective'] ? e('effective le : '.dateFr($pret['date_retour_effective'])) : '' ?></span>
-        </li>
-       <?php endforeach; ?>
-      </ul>
+	   <div class="table-responsive">
+          <table class="table table-striped">
+			<thead>
+              <tr><th>Emprunteur</th><th>Sortie</th><th>Retour prévu</th><th>Retour effectif</th><th>Action</th></tr>
+            </thead>
+			<tbody>
+			  <?php foreach ($prets as $pret): ?>
+				<tr>
+				  <td><?= e($pret['emprunteur']) ?></td>
+				  <td><?= e(dateFr($pret['date_sortie'])) ?></td>
+				  <td><?= e(dateFr($pret['date_retour_prevue'])) ?></td>
+				  <td><?= e($pret['date_retour_effective']) ?></td>
+				  <td>
+				   <?php if (!$pret['date_retour_effective']): ?>	
+				    <form method="post" action="retour.php" class="d-flex align-items-center gap-2">
+					  <input type="hidden" name="pret_id" value="<?= (int) e($pret['id']) ?>">
+					  <input type="date" name="date_retour_effective" class="form-control form-control-sm w-auto"
+							 min="<?= e($pret['date_sortie']) ?>" value="<?= date('Y-m-d') ?>"
+							 aria-label="Date de retour" required>
+					  <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Enregistrer le retour</button>
+					</form>
+					<?php endif; ?>
+		           </td>
+				</tr>
+			   <?php endforeach; ?>
+			</tbody>   
+          </table>
+		</div>  
 	 <?php endif; ?>
 	<?php endif; ?>
   </main>
