@@ -1,4 +1,5 @@
 <?php
+$page_meta_title = $page_meta_title ?? '';
 $pagetitle = $pagetitle ?? '';
 $page = $page ?? '';
 ?>
@@ -8,7 +9,7 @@ $page = $page ?? '';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="La liste des equipement dispo.">
-  <title>Équipements | Prêt de matériel</title>
+  <title><?= $page_meta_title ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>

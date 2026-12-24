@@ -22,18 +22,9 @@ function dateFr(string $date): string{
     return date('d/m/Y', strtotime($date));
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>detail</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-</head>
-<body>
 
-  <?php 
+  <?php
+  $page_meta_title = 'Équipements | Détail'; 
   $pagetitle = 'Prêt de matériel';
   $page = $page ?? '';
   include __DIR__ . '/inc/header.php'; 
@@ -60,7 +51,7 @@ function dateFr(string $date): string{
         </div>
         <p class="text-body-secondary">Salle B12 · acheté en 2023</p>
 		<?php if ($equipement['etat'] === 'Disponible'): ?>
-			<a href="liste.html?ref=VP-001" class="btn btn-primary">Emprunter</a>
+			<a href="formulaire.php?equipement=<?= (int) e($equipement['id'])?>" class="btn btn-primary">Emprunter</a>
 		<?php endif; ?>	
       </div>
     </div>

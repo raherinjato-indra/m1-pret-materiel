@@ -4,7 +4,7 @@ $pdo = connecter();
 $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
 ?>
  <?php 
-  $pagetitle = 'Prêt de matériel';
+  $pagetitle = 'Équipements';
   $page = "liste.php";
   include __DIR__ . '/inc/header.php'; 
   ?>

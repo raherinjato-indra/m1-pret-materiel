@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 0.5 | 1 | la base de données | | https://www.w3schools.com/sqlite/sqlite_unique.asp https://www.sqlite.org/foreignkeys.html https://www.php.net/manual/en/pdo.setattribute.php https://www.php.net/manual/fr/book.pdo.php |
 | 0.3 | 2 |la page liste  | | |
-| 1.5 | 3 | transaction vers la base et validation dans formulaire.php | | |
-| | 4 | | | |
+| 2.5 | 3 | transaction vers la base et validation dans formulaire.php | | |
+| 1 | 4 | connection db et modification affichage detail.php | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -55,7 +55,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 
+> Réponse : 48 lignes. Include envoie des warning et require un fatal error quand les fichiers ne sont pas disponibles. On attend des variables dans le fichier exemple le header qui attend $pagetitle $page et $page_meta_title dans mon cas et si jamais les noms changent ou que l'on ajout un autre variable, il faudrait modifier sur les autres pages qui l'inlus dans le code.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 

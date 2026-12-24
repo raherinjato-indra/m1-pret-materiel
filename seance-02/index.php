@@ -1,4 +1,5 @@
  <?php 
+	$pagetitle = 'Équipements | Accueil';
   $pagetitle = 'Accueil';
   $page = "index.php";
   include __DIR__ . '/inc/header.php'; 

@@ -56,6 +56,7 @@ $preparedStatment->execute(['Disponible']);
 $equipements = $preparedStatment->fetchAll();
 ?>
  <?php 
+  $page_meta_title = "Équipements | Prêt de matériel";
   $pagetitle = 'Nouveau prêt';
   $page = "formulaire.php";
   include __DIR__ . '/inc/header.php'; 
