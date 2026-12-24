@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET'){
 				$ajout = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)');
 				$ajout->execute([$id, $nom_emprunteur, $email, $date_sortie, $date_retour, $rem ?: null]);
 				$pdo->commit();
-				//header('Location: liste.php');
+				header('Location: detail.php?id='.$id.'&isok=1');
 				$isok="ok";
 			}
 			else if($maj->rowCount() === 0){

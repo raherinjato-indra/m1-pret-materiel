@@ -52,7 +52,7 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
 		  <?php foreach ($equipements as $eq): ?>
             <tr>
               <td><?= e($eq['reference']) ?></td><td><?= e($eq['designation']) ?></td><td><span class="badge <?= $eq['etat']=='Prêté' ? 'bg-warning': ($eq['etat']=='Disponible' ? 'bg-success' : ($eq['etat']=='En panne' ? 'bg-danger' : '')) ?>"><?= e($eq['etat']) ?></span></td>
-              <td><a href="liste.php?id=<?= (int) $eq['id'] ?>" class="btn btn-outline-primary">Voir</a></td>
+              <td><a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-outline-primary">Voir</a></td>
             </tr>
 		   <?php endforeach; ?>
 		 <?php endif; ?>
