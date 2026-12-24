@@ -35,8 +35,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 0.3 | 2 |la page liste  | | |
 | 2.5 | 3 | transaction vers la base et validation dans formulaire.php | | |
 | 1 | 4 | connection db et modification affichage detail.php | | |
-| | 5 | | | |
-| | 6 | | | |
+| 0.5 | 5 | factorisation avec include, creation header.php et footer.php et enlever les reduplication | | Obliger de creer des variables php dans header.php pour que les autres pages puissent modifier le contenu |
+| 0.5 | 6 | deux failles à reproduire | ' OR '1'='1 avec SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference , tout s'affiche!-> injection sql .   | 1:passer par  prepared statement   |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, il faut au moins l'échappement HTML pour l'affichage des variables pour eviter le XSS apres avoir recuperer les résultats de la requête préparée. Non, L'échappement HTML et la requête préparée ne sont pas interchangeables, si on echappe les valeurs avant execution de la requette, ca risque de fausser des données.
 
 ---
 
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | formulaire vide affiché, | oui |
+| E-mail invalide | message email invalide affiché | oui |
+| Retour antérieur à la sortie | page affiché | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié |  état modifié dans la base | oui |
+| Actualisation (F5) après enregistrement | équipement plus disponible erreur lors de l'insertion | oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | le serveur refuse l'insertion forcé d'un prêt dont l'équipement est indisponible | Oui |
 
 ---
 
@@ -80,19 +80,19 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
+- **Recherche normale** (valeur saisie et résultat) : ca marche bien sauf que l'on peut être injecter sqlement
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : tout s'affiche car la requette devient SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference
+- **Correction appliquée** (copiez la ligne de code) :$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'); $stmt->execute(['%' . $q . '%']); $equipements = $stmt->fetchAll();
+- **Résultat après correction** : tout est bon saut que % affiche tout
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : <span><?= $pret['emprunteur'] ?></span>
+- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Comportement observé dans la page** : un alert avec XSS apparait
+- **Explication** : car on a dans la page sans echappement <span><script>alert('XSS')</script></span>
+- **Correction appliquée et résultat** :<span><?= e($pret['emprunteur']) ?></span>
 
 ---
 
