@@ -25,9 +25,9 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
       </button>
       <div class="collapse navbar-collapse" id="myNavbar">
         <ul class="navbar-nav me-auto mb-2 mb-xl-0">
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2" href="index.html">Accueil</a></li>
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 active" href="liste.html">Équipements</a></li>
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2" href="formulaire.html">Nouveau prêt</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2" href="index.php">Accueil</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 active" href="liste.php">Équipements</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2" href="formulaire.php">Nouveau prêt</a></li>
 		</ul>
 	  </div>
 	</nav>	
