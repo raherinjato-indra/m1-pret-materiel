@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU000075 |
 | **Nom et prénom** | Raherinjato Indra |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 1j |
 | **Dépôt public** | https://github.com/raherinjato-indra/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
@@ -31,13 +31,13 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 0.5 | 1 | la base de données | | https://www.w3schools.com/sqlite/sqlite_unique.asp https://www.sqlite.org/foreignkeys.html https://www.php.net/manual/en/pdo.setattribute.php https://www.php.net/manual/fr/book.pdo.php |
-| 0.3 | 2 |la page liste  | | |
+| 0.8 | 1 | la base de données | | https://www.w3schools.com/sqlite/sqlite_unique.asp https://www.sqlite.org/foreignkeys.html https://www.php.net/manual/en/pdo.setattribute.php https://www.php.net/manual/fr/book.pdo.php |
+| 0.5 | 2 |la page liste  | | |
 | 2.5 | 3 | transaction vers la base et validation dans formulaire.php | | |
 | 1 | 4 | connection db et modification affichage detail.php | | |
 | 0.5 | 5 | factorisation avec include, creation header.php et footer.php et enlever les reduplication | | Obliger de creer des variables php dans header.php pour que les autres pages puissent modifier le contenu |
 | 0.5 | 6 | deux failles à reproduire | ' OR '1'='1 avec SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference , tout s'affiche!-> injection sql .   | 1:passer par  prepared statement   |
-| | 7 | | | |
+| 2 | 7 | Defi A B D | |  coupage sql , mise en place petit à petit point par point pour chaque defi|
 
 ### Questions posées par le TP
 
