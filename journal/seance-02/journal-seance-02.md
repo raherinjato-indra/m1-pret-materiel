@@ -31,9 +31,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | la base de données | | https://www.w3schools.com/sqlite/sqlite_unique.asp https://www.sqlite.org/foreignkeys.html https://www.php.net/manual/en/pdo.setattribute.php https://www.php.net/manual/fr/book.pdo.php |
-| | 2 | | | |
-| | 3 | | | |
+| 0.5 | 1 | la base de données | | https://www.w3schools.com/sqlite/sqlite_unique.asp https://www.sqlite.org/foreignkeys.html https://www.php.net/manual/en/pdo.setattribute.php https://www.php.net/manual/fr/book.pdo.php |
+| 0.3 | 2 |la page liste  | | |
+| 1.5 | 3 | transaction vers la base et validation dans formulaire.php | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -47,15 +47,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :<?= ... ?> fait du print .  On caste en entier la valeur de $eq['id'] car on veut passer un entier dans la requete id du lien php mais on n'a pas forecement besoin car la valeur est deja un entier AUTOINCREMENT
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : si on actualise la liste.php l'equipement devient indisponible  mais si on actualise le formulaire, le message d'erreur Equipemment indisponible s'affiche et l'equipement n'est plus dans la liste déroulante. Le resultat côté base de donnée sera le meme sans ou avec redirection. 
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -102,7 +102,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : 
 - **Essai seul avant le prompt** (durée, résultat) :
 - **Prompt envoyé** :
 - **Réponse retenue** (résumé) :
