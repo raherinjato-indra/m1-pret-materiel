@@ -178,8 +178,8 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
 - **Part du travail assistée par l'IA** (estimation en %) : 0
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. si je rajoute un varable dans header.php, je doit redeclarer la variable partout les pages qui l'utilise.
-  2. Formulaire qui n'utilise pas de csrf token ni de validation captcha
+  1. a chaque appel dans une page on creer la connection vers la base 
+  2. je rajoute le fait que si on rajoute un CRUD pour un nouvel entite, on est re-obliger de creer les fichiers 
   3. Fonctionnalité limité, pas d'insertion ou suppression d'équipement.
 - **Question à poser en début de séance 3** :
 
