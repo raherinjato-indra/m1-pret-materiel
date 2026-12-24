@@ -136,10 +136,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A, B, D
+- **Démarche suivie** : ajout du fichier retour.php qui traite les retours la methode est POST, et on passera la date du retour effective et l'id du prêt, on retournera un isok=retour dans le cas success | B: construire un sql enveloppant qui contient toutes les parametres et puis couper petit à petit
+- **Résultat** (captures dans `journal/seance-02/captures/`) : 
+- **Limites constatées** : Aucune authentification. csf tocken absent, pas de captcha, Validation des dates partielle, retard de rendu non signalé. | B: oblige à couper le sql et tout reconstruire dynamiquement
 
 ---
 
@@ -147,51 +147,51 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET envoie visible dans l'url utilise pour Lire, rechercher, ex /formulaire.php?equipement=3 pour modifier l'affichage de la deroulante. | POST envoi invisible a partir de formulaire pour de Create Update Delete validation. Exemple: formulaire.php
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour eviter l'injection sql
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> pour echapper les caracteres speciales evite la faille XSS
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour que l'utilisateur ne puisse faire F5 et que le resultat soit bien visible.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> si fichier introuveable:  include > warning   require > fatal error
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> rendondance de code, probleme de lisibilité du code, probleme de maintenance dans le cas d'evolution.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : prepared statement suivi de echappement html
 - **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 0
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. si je rajoute un varable dans header.php, je doit redeclarer la variable partout les pages qui l'utilise.
+  2. Formulaire qui n'utilise pas de csrf token ni de validation captcha
+  3. Fonctionnalité limité, pas d'insertion ou suppression d'équipement.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | X | ☐|
+| Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
+| Requêtes préparées | ☐ | ☐ | X | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | X | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | X | ☐ |
 
 ---
 
