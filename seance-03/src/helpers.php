@@ -28,7 +28,7 @@ function classe_etat(string $etat): string
 
 function url(string $chemin): string
 {
-	/*
+	/* atsoina aam template ty kay!!! le mgenere url
 	 raha '' de tokon hoe / ny resultat
 	      esss  -> /esss
 		  /esss -> /esss
