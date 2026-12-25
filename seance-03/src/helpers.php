@@ -28,7 +28,13 @@ function classe_etat(string $etat): string
 
 function url(string $chemin): string
 {
-	
+	/*
+	 raha '' de tokon hoe / ny resultat
+	      esss  -> /esss
+		  /esss -> /esss
+		  du coup inverse le rtrim zany no mila ataoko
+	*/
+	return $chemin
 }
 
 /*tache maka ny donnees rehetra de atsipy anaty template/gabarit */

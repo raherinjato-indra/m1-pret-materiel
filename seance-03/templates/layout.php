@@ -6,7 +6,7 @@
     <meta name="description" content="La liste des equipement dispo.">
   <title><?= $page_meta_title ?></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+  <link href="url('/css/style.css')" rel="stylesheet">
 </head>
 <body>
   <header class="navbar navbar-expand-md navbar-dark bd-navbar bg-dark">
