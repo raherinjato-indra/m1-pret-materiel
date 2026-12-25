@@ -3,7 +3,33 @@ const ETATS = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 
 
 function action_liste(): void
 {
-    echo 'action_liste';
+	$q = trim($_GET['q'] ?? '');
+	$conditions_sql = [];
+	$etat = in_array($_GET['etat'] ?? '', ETATS, true) ? $_GET['etat'] : '';
+	$params = [];
+	if ($q !== '') {
+		$conditions_sql[] = "designation LIKE ? ";
+		$params[] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
+	}
+
+	if ($etat !== '') {
+		$conditions_sql[] = 'etat = ?';
+		$params[] = $etat;
+	}
+	
+	//SELECT * FROM equipements WHERE designation LIKE ? AND etat = ?
+	$sql = 'SELECT * FROM equipements';
+
+	$stmt = connecter()->prepare($sql . ' ORDER BY reference');
+	$stmt->execute($params);
+	$equipements = $stmt->fetchAll();
+    
+	vue('liste', [
+        'equipements' => $equipements,
+        'etats'       => array_keys(ETATS),
+        'q'           => $q,
+        'etat'        => $etat,
+    ], 'Équipements');
 }
 
 function action_detail(int $id): void
