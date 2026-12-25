@@ -1,0 +1,15 @@
+<?php
+
+
+//echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
+//echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
+//echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
+//echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
+
+  include __DIR__ . '/../src/config.php'; 
+  $routes = require __DIR__ . '/../src/routes.php';
+  include __DIR__ . '/../src/router.php'; 
+  include __DIR__ . '/../src/helpers.php';
+  include __DIR__ . '/../src/actions.php';
+  repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
+  
