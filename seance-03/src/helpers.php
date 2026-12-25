@@ -53,7 +53,7 @@ function vue($gabarit, $donnees, $titre) : void
     require RACINE . '/templates/layout.php';
 }
 
-function rediriger()
+function rediriger($chemin)
 {
 	// 301 (Moved Permanently), 302 (Found), 303 (See Other), 304 (Not Modified).et 307 (Temporary Redirect) 
 	header('Location: ' . url($chemin), true, 303);
@@ -65,4 +65,8 @@ function erreur(int $erreurno, string $message )
 	
     echo e($message);                
     exit;  
+}
+
+function dateFr(string $date): string{
+    return date('d/m/Y', strtotime($date));
 }
