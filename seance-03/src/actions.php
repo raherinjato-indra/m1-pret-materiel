@@ -13,7 +13,11 @@ function action_detail(int $id): void
 
 function action_accueil(): void
 {
-    echo 'action_accueil';
+    $totaux = connecter()
+	  ->query('SELECT etat, COUNT(*) FROM equipements GROUP BY etat')
+      ->fetchAll(PDO::FETCH_KEY_PAIR);
+
+    vue('accueil', ['etats' => ETATS, 'totaux' => $totaux], 'Tableau de bord');
 }
 
 function action_formulaire(): void
