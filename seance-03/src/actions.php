@@ -89,29 +89,14 @@ function action_formulaire(int $equipement = 0): void
 
 function action_enregistrer(): void
 {
-	$id             = (int) ($_POST['equipement'] ?? 0);
-	$nom_emprunteur = trim($_POST['emprunteur'] ?? '');
-	$email          = trim($_POST['email'] ?? '');
-    $date_sortie    = $_POST['date_sortie'] ?? '';
-    $date_retour    = $_POST['date_retour'] ?? '';
-    $rem            = trim($_POST['remarques'] ?? '');
-	$erreurs = [];
-	echo $date_sortie ."\n";
-	if ($nom_emprunteur === '') $erreurs[] = 'Le nom est obligatoire.';
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'L’e-mail est invalide.';
-    if ($id <= 0) $erreurs[] = 'Choisissez un équipement.';
-    if ($date_sortie === '') $erreurs[] = 'La date de sortie est obligatoire.';
-    if ($date_retour === '') $erreurs[] = 'La date de retour est obligatoire.';
-    if ($date_sortie !== '' && $date_retour !== '' && $date_retour < $date_sortie) {
-        $erreurs[] = 'Le retour prévu doit être après la date de sortie.';
-    }
-	if($date_retour < $date_sortie){
-		$erreur = 'Vérifiez les dates.';
-	}
+
+	$saisie = saisie($_POST);
+	$erreurs = valider_pret($saisie);
 
 	if($erreurs){
 		//! alert mila averila alaina daholo ndray le donnee eto de passena anaty url  le vue('formulaire'....)
-		erreur(500, "Une erreur s'est produite lors de l'action");
+		afficher_formulaire($saisie, $erreurs);
+		return;
 	}
 	$pdo = connecter();
 	$pdo->beginTransaction();
@@ -120,11 +105,16 @@ function action_enregistrer(): void
 		$maj->execute([$id]);
 		if ($maj->rowCount() === 1) {
 			$pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)')
-				->execute([$id, $nom_emprunteur, $email, $date_sortie, $date_retour, $rem ?: null]);
+				->execute([$saisie['id'], $saisie['nom_emprunteur'], $saisie['email'],
+						   $saisie['date_sortie'], $saisie['date_retour'], $saisie['rem'] ?: null,
+				          ]);
 			$pdo->commit();
 			
 		}else if($maj->rowCount() === 0){
 				$erreurs [] = 'Equipement plus disponible';
+				$pdo->rollBack();
+				erreur(409, "Cet équipement n'est plus disponible.");
+				return;
 			}
 			
 	/*} catch (Throwable $e) {
@@ -166,4 +156,69 @@ function action_retour(int $id): void
 		erreur(500, "Une erreur s'est produite lors de l'action");
 	}
 	 rediriger('/equipements/' . $pret['equipement_id'].'?isok=retour');
+}
+
+//////////////////////// UTILITAIRES//////////////////////////////////////// 
+function champ(array $source, string $nom): string
+{
+    $valeur = $source[$nom] ?? '';
+    return is_string($valeur) ? trim($valeur) : '';
+}
+
+function saisie(array $source): array
+{
+    return [
+		'id'             => (int) champ($source, 'equipement'),
+        'nom_emprunteur' => champ($source, 'emprunteur'),
+        'email'          => champ($source, 'email'),
+        'date_sortie'    => champ($source, 'date_sortie'),
+        'date_retour'    => champ($source, 'date_retour'),
+        'rem'            => champ($source, 'remarques'),
+    ];
+}
+
+function trouver_equipement(int $id): ?array
+{
+    $requete = connecter()->prepare('SELECT * FROM equipements WHERE id = ?');
+    $requete->execute([$id]);
+    return $requete->fetch() ?: null;
+}
+
+function date_valide(string $date): bool
+{
+    $d = DateTime::createFromFormat('!Y-m-d', $date);
+    return $d !== false && $d->format('Y-m-d') === $date;
+}
+
+function valider_pret(array $s): array
+{
+    $erreurs = [];
+    if ($s['nom_emprunteur'] === '') {
+        $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    }
+    if (!filter_var($s['email'], FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail n'est pas valide.";
+    }
+    $equipement = trouver_equipement($s['id']);
+    if ($equipement === null || $equipement['etat'] !== 'Disponible') {
+        $erreurs[] = 'Choisissez un équipement disponible.';
+    }
+    if (!date_valide($s['date_sortie'])) {
+        $erreurs[] = "La date de sortie n'est pas valide.";
+    }
+    if (!date_valide($s['date_retour'])) {
+        $erreurs[] = "La date de retour prévu n'est pas valide.";
+    } elseif (date_valide($s['date_sortie']) && $s['date_retour'] < $s['date_sortie']) {
+        $erreurs[] = 'Le retour prévu ne peut pas précéder la sortie.';
+    }
+    return $erreurs;
+}
+
+function afficher_formulaire(array $saisie, array $erreurs): void
+{
+    $equipements = connecter()
+        ->query("SELECT id, designation FROM equipements WHERE etat = 'Disponible' ORDER BY designation")
+        ->fetchAll();
+
+    vue('formulaire', $saisie + ['equipements' => $equipements, 'erreurs' => $erreurs], 'Nouveau prêt');
 }
