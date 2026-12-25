@@ -67,10 +67,24 @@ function action_accueil(): void
 
     vue('accueil', ['etats' => ETATS, 'totaux' => $list_totaux], 'Tableau de bord');
 }
+//
 
-function action_formulaire(): void
+
+function action_formulaire(int $equipement = 0): void
 {
-    echo 'action_formulaire';
+	$id             = $equipement;
+	$nom_emprunteur = trim($_POST['emprunteur'] ?? '');
+	$email          = trim($_POST['email'] ?? '');
+    $date_sortie    = $_POST['date_sortie'] ?? '';
+    $date_retour    = $_POST['date_retour'] ?? '';
+    $rem            = trim($_POST['remarques'] ?? '');
+	$erreurs = [];
+	$equipements_dispos = connecter()
+							->query("SELECT * FROM equipements WHERE etat = 'Disponible'")
+							->fetchAll();
+
+   
+	vue('formulaire', ['equipements' => $equipements_dispos,  'nom_emprunteur' =>$nom_emprunteur, 'email'=> $email, 'id' =>$id, 'date_sortie' =>  $date_sortie, 'date_retour'=>$date_retour,'erreurs'=>$erreurs, 'rem'=>$rem], 'Nouveau prêt');
 }
 
 function action_enregistrer(): void

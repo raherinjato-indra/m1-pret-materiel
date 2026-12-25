@@ -2,13 +2,8 @@
   <main>
     <div class="container px-4 py-4">
 	<h2>Nouveau prêt</h2>
-	<?php if ($isok): ?>
-	 <div class="alert alert-success"> 
-	    <ul class="mb-0">
-          <li>Prêt envoyé</li>
-        </ul>
-	  </div>
-	<?php elseif ($erreurs): ?>
+	<!--efa nredirigena le izy rehefa ok de tsy ilaina tsony le teto-->
+	<?php if ($erreurs): ?>
 	  <div class="alert alert-danger"> 
 	    <ul class="mb-0">
         <?php foreach ($erreurs as $message): ?>
@@ -18,7 +13,7 @@
 	  </div>
 	<?php endif; ?>
 	
-      <form action="#" method="post">
+      <form action="<?= e(url('/prets/nouveau')) ?>" method="post">
         <div class="mb-3">
           <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
           <input class="form-control" type="text" id="emprunteur" name="emprunteur"  value="<?= e($nom_emprunteur) ?>" required>

@@ -19,7 +19,7 @@
         </div>
         <p class="text-body-secondary">Salle B12 · acheté en 2023</p>
 		<?php if ($equipement['etat'] === 'Disponible'): ?>
-			<a href="formulaire.php?equipement=<?= (int) e($equipement['id'])?>" class="btn btn-primary">Emprunter</a>
+			<a href=" <?=e(url('prets/nouveau'))?>?equipement=<?= (int) e($equipement['id'])?>" class="btn btn-primary">Emprunter</a>
 		<?php endif; ?>	
       </div>
     </div>
@@ -39,7 +39,7 @@
 				  <td><?= e($pret['emprunteur']) ?></td>
 				  <td><?= e(dateFr($pret['date_sortie'])) ?></td>
 				  <td><?= e(dateFr($pret['date_retour_prevue'])) ?></td>
-				  <td><?= e($pret['date_retour_effective']) ?></td>
+				  <td><?= e(dateFr($pret['date_retour_effective'])) ?></td>
 				  <td>
 				   <?php if (!$pret['date_retour_effective']): ?>	
 				    <form method="post" action="<?=e(url('/prets/'.(int) e($pret['id']).'/retour'))?>" class="d-flex align-items-center gap-2">
