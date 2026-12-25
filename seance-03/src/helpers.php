@@ -26,15 +26,19 @@ function classe_etat(string $etat): string
     };
 }
 
-function url(string $chemin): string
+function url(string $chemin = '/'): string
 {
-	/* atsoina aam template ty kay!!! le mgenere url
+	
+	/* 
+	xxx.php lasa miova /uuu/int/
 	 raha '' de tokon hoe / ny resultat
 	      esss  -> /esss
 		  /esss -> /esss
 		  du coup inverse le rtrim zany no mila ataoko
+		  du coup afaka manao anzao na zao ny olona any am appel
+		  url('toto'); na url('toto') samy mamoka /toto
 	*/
-	return $chemin
+	return  '/' . ltrim($chemin, '/');
 }
 
 /*tache maka ny donnees rehetra de atsipy anaty template/gabarit */
