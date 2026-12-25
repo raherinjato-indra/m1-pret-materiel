@@ -5,7 +5,7 @@
     <div class="container px-4 py-5">
       <h2>Équipements</h2>
 	  
-		<form method="get" action="liste.php" class="input-group d-flex align-items-center gap-3">
+		<form method="get" action="<?= e(url('/equipements')) ?>" class="input-group d-flex align-items-center gap-3">
 	  
 		  <input type="search" name="q" class="form-control" placeholder="Désignation" value="<?= e($q) ?>">
 	    

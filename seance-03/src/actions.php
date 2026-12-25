@@ -4,8 +4,9 @@ const ETATS = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 
 function action_liste(): void
 {
 	$q = trim($_GET['q'] ?? '');
+	$etat = in_array($_GET['etat'] ?? '', array_keys(ETATS), true) ? $_GET['etat'] : '';
+	
 	$conditions_sql = [];
-	$etat = in_array($_GET['etat'] ?? '', ETATS, true) ? $_GET['etat'] : '';
 	$params = [];
 	if ($q !== '') {
 		$conditions_sql[] = "designation LIKE ? ";
@@ -19,6 +20,11 @@ function action_liste(): void
 	
 	//SELECT * FROM equipements WHERE designation LIKE ? AND etat = ?
 	$sql = 'SELECT * FROM equipements';
+	
+	if($conditions_sql){
+		$sql .= " WHERE " . implode(' AND ', $conditions_sql);
+	}
+
 
 	$stmt = connecter()->prepare($sql . ' ORDER BY reference');
 	$stmt->execute($params);
