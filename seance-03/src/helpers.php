@@ -23,10 +23,19 @@ function url()
 {
 	
 }
+
+/*vue mila maka ny donnees rehetra de atsipy anaty template/gabarit */
 function vue($gabarit, $donnees, $titre) 
 {
-	
+	extract($donnees, EXTR_SKIP);
+    ob_start();
+    require RACINE . '/templates/' . $gabarit . '.php';
+    $contenu = ob_get_clean();
+
+    $page = chemin_courant();
+    require RACINE . '/templates/layout.php';
 }
+
 function rediriger()
 {
 	

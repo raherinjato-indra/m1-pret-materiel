@@ -1,4 +1,6 @@
 <?php
+const ETATS = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 'danger'];
+
 function action_liste(): void
 {
     echo 'action_liste';

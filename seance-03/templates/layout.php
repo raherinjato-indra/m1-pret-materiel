@@ -19,9 +19,9 @@
       </button>
       <div class="collapse navbar-collapse" id="myNavbar">
         <ul class="navbar-nav me-auto mb-2 mb-xl-0">
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == 'index.php' ? 'active' : '' ?>" href="index.php">Accueil</a></li>
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == 'liste.php' ? 'active' : '' ?>" href="liste.php">Équipements</a></li>
-		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == 'formulaire.php' ? 'active' : '' ?>" href="formulaire.php">Nouveau prêt</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == '/' ? 'active' : '' ?>" href="index.php">Accueil</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == '/equipements' ? 'active' : '' ?>" href="liste.php">Équipements</a></li>
+		  <li class="nav-item col-6 col-md-auto"><a class="nav-link p-2 <?= $page == '/prets/nouveau' ? 'active' : '' ?>" href="formulaire.php">Nouveau prêt</a></li>
 		</ul>
 	  </div>
 	</nav>
