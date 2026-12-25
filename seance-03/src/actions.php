@@ -89,7 +89,52 @@ function action_formulaire(int $equipement = 0): void
 
 function action_enregistrer(): void
 {
-    echo 'action_formulaire';
+	$id             = (int) ($_POST['equipement'] ?? 0);
+	$nom_emprunteur = trim($_POST['emprunteur'] ?? '');
+	$email          = trim($_POST['email'] ?? '');
+    $date_sortie    = $_POST['date_sortie'] ?? '';
+    $date_retour    = $_POST['date_retour'] ?? '';
+    $rem            = trim($_POST['remarques'] ?? '');
+	$erreurs = [];
+	echo $date_sortie ."\n";
+	if ($nom_emprunteur === '') $erreurs[] = 'Le nom est obligatoire.';
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'L’e-mail est invalide.';
+    if ($id <= 0) $erreurs[] = 'Choisissez un équipement.';
+    if ($date_sortie === '') $erreurs[] = 'La date de sortie est obligatoire.';
+    if ($date_retour === '') $erreurs[] = 'La date de retour est obligatoire.';
+    if ($date_sortie !== '' && $date_retour !== '' && $date_retour < $date_sortie) {
+        $erreurs[] = 'Le retour prévu doit être après la date de sortie.';
+    }
+	if($date_retour < $date_sortie){
+		$erreur = 'Vérifiez les dates.';
+	}
+
+	if($erreurs){
+		//! alert mila averila alaina daholo ndray le donnee eto de passena anaty url  le vue('formulaire'....)
+		erreur(500, "Une erreur s'est produite lors de l'action");
+	}
+	$pdo = connecter();
+	$pdo->beginTransaction();
+	//try {
+		$maj = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ? AND etat = 'Disponible'");
+		$maj->execute([$id]);
+		if ($maj->rowCount() === 1) {
+			$pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)')
+				->execute([$id, $nom_emprunteur, $email, $date_sortie, $date_retour, $rem ?: null]);
+			$pdo->commit();
+			
+		}else if($maj->rowCount() === 0){
+				$erreurs [] = 'Equipement plus disponible';
+			}
+			
+	/*} catch (Throwable $e) {
+			$pdo->rollBack();
+			erreur(500, "Une erreur s'est produite lors de l'action");
+			$isok="";
+	}*/
+
+	//echo 'sdq';
+    rediriger('/equipements/' . $saisie['id'].'?isok=1');
 }
 
 function action_retour(int $id): void

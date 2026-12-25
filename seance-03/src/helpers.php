@@ -67,6 +67,8 @@ function erreur(int $erreurno, string $message )
     exit;  
 }
 
-function dateFr(string $date): string{
-    return date('d/m/Y', strtotime($date));
+function dateFr($date): string{
+	if($date)
+		return date('d/m/Y', strtotime($date));
+	return '';
 }
