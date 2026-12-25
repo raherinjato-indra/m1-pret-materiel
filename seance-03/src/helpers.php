@@ -15,17 +15,24 @@ function chemin_courant(): string
 	$chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
-function classe_etat()
+
+function classe_etat(string $etat): string
 {
-	
+	return match ($etat) {
+        'Disponible' => 'success',
+        'Prêté'      => 'warning',
+        'En panne'   => 'danger',
+        default      => 'secondary',
+    };
 }
-function url()
+
+function url(string $chemin): string
 {
 	
 }
 
-/*vue mila maka ny donnees rehetra de atsipy anaty template/gabarit */
-function vue($gabarit, $donnees, $titre) 
+/*tache maka ny donnees rehetra de atsipy anaty template/gabarit */
+function vue($gabarit, $donnees, $titre) : void
 {
 	extract($donnees, EXTR_SKIP);
     ob_start();
@@ -38,11 +45,14 @@ function vue($gabarit, $donnees, $titre)
 
 function rediriger()
 {
-	
+	// 301 (Moved Permanently), 302 (Found), 303 (See Other), 304 (Not Modified).et 307 (Temporary Redirect) 
+	header('Location: ' . url($chemin), true, 303);
+    exit;
 }
 function erreur(int $erreurno, string $message )
 {
-	http_response_code($erreurno);  
+	http_response_code($erreurno);
+	
     echo e($message);                
     exit;  
 }
