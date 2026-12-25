@@ -106,5 +106,5 @@ function action_retour(int $id): void
 		$pdo->rollBack();
 		erreur(500, "Une erreur s'est produite lors de l'action");
 	}
-	 rediriger('/equipements/' . $pret['equipement_id']);
+	 rediriger('/equipements/' . $pret['equipement_id'].'?isok=retour');
 }
