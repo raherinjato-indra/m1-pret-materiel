@@ -1,6 +1,6 @@
 <?php
-const DB_FILE = __DIR__ . '/../data/pret.sqlite';
 
+require_once __DIR__ . '/config.php';
 
 function connecter(): PDO
 {
@@ -13,10 +13,4 @@ function connecter(): PDO
 		$pdo->exec('PRAGMA foreign_keys = ON');
 	}
     return $pdo;
-}
-
-// Échappe un texte avant affichage dans une page HTML
-function e(?string $texte): string
-{
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }

@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/inc/db.php';
+require __DIR__ . '/src/db.php';
 
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);

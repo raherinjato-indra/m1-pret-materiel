@@ -18,3 +18,13 @@ function action_formulaire(): void
 {
     echo 'action_formulaire';
 }
+
+function action_enregistrer(): void
+{
+    echo 'action_formulaire';
+}
+
+function action_retour(): void
+{
+    echo 'action_formulaire';
+}

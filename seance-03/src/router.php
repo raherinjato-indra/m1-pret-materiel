@@ -28,6 +28,3 @@ function repartir(string $methode, string $chemin, array $routes): void
     }
     erreur(404, 'Page introuvable.');
 }
-function erreur(int $erreurno, string $message ){
-	echo 'ereur'.$erreurno;
-}
