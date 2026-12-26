@@ -63,7 +63,7 @@ function erreur(int $erreurno, string $message )
 {
 	http_response_code($erreurno);
 	
-    echo e($message);                
+    vue('erreur', ['code' => $erreurno, 'message' => $message], 'Erreur ' . $$erreurno);               
     exit;  
 }
 

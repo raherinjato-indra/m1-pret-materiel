@@ -70,7 +70,7 @@ function action_accueil(): void
 //
 
 
-function action_formulaire(int $id): void
+function action_formulaire(int $id=0): void
 {
 	
 	$erreurs=[];
@@ -131,6 +131,10 @@ function action_retour(int $id): void
     if ($pret['date_retour_effective'] !== null) 
 	{
         erreur(409, 'Ce prêt est déjà retourné.');
+    }
+	
+	if (!date_valide($date_retour_effective) || $date_retour_effective < $pret['date_sortie']) {
+        erreur(422, 'Date de retour invalide.');
     }
 	
 	$pdo->beginTransaction();
