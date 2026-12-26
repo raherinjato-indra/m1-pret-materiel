@@ -32,7 +32,7 @@
 		  <?php foreach ($equipements as $eq): ?>
             <tr>
               <td><?= e($eq['reference']) ?></td><td><?= e($eq['designation']) ?></td><td><span class="badge <?= $eq['etat']=='Prêté' ? 'bg-warning': ($eq['etat']=='Disponible' ? 'bg-success' : ($eq['etat']=='En panne' ? 'bg-danger' : '')) ?>"><?= e($eq['etat']) ?></span></td>
-              <td><a href="/equipements/<?= (int) $eq['id'] ?>" class="btn btn-outline-primary">Voir</a></td>
+              <td><a href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>" class="btn btn-outline-primary">Voir</a></td>
             </tr>
 		   <?php endforeach; ?>
 		 <?php endif; ?>
