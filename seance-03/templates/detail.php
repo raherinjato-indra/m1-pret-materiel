@@ -19,7 +19,7 @@
         </div>
         <p class="text-body-secondary">Salle B12 · acheté en 2023</p>
 		<?php if ($equipement['etat'] === 'Disponible'): ?>
-			<a href=" <?=e(url('prets/nouveau'))?>?equipement=<?= (int) e($equipement['id'])?>" class="btn btn-primary">Emprunter</a>
+			<a href=" <?=e(url('prets/nouveau/'.(int) e($equipement['id'])))?>" class="btn btn-primary">Emprunter</a>
 		<?php endif; ?>	
       </div>
     </div>

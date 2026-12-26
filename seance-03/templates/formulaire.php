@@ -1,7 +1,7 @@
 
   <main>
     <div class="container px-4 py-4">
-	<h2>Nouveau prêt</h2>
+	<h2>Nouveau prêt <?= $id?></h2>
 	<!--efa nredirigena le izy rehefa ok de tsy ilaina tsony le teto-->
 	<?php if ($erreurs): ?>
 	  <div class="alert alert-danger"> 

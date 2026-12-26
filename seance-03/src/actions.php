@@ -70,11 +70,11 @@ function action_accueil(): void
 //
 
 
-function action_formulaire(int $equipement = 0): void
+function action_formulaire(int $id): void
 {
-	$id             = $equipement;
+	
 	$erreurs=[];
-   afficher_formulaire(saisie([]), $erreurs);
+   afficher_formulaire(saisie(['equipement'=>''.$id.'']), $erreurs);
 	
 }
 
