@@ -73,18 +73,9 @@ function action_accueil(): void
 function action_formulaire(int $equipement = 0): void
 {
 	$id             = $equipement;
-	$nom_emprunteur = trim($_POST['emprunteur'] ?? '');
-	$email          = trim($_POST['email'] ?? '');
-    $date_sortie    = $_POST['date_sortie'] ?? '';
-    $date_retour    = $_POST['date_retour'] ?? '';
-    $rem            = trim($_POST['remarques'] ?? '');
-	$erreurs = [];
-	$equipements_dispos = connecter()
-							->query("SELECT * FROM equipements WHERE etat = 'Disponible'")
-							->fetchAll();
-
-   
-	vue('formulaire', ['equipements' => $equipements_dispos,  'nom_emprunteur' =>$nom_emprunteur, 'email'=> $email, 'id' =>$id, 'date_sortie' =>  $date_sortie, 'date_retour'=>$date_retour,'erreurs'=>$erreurs, 'rem'=>$rem], 'Nouveau prêt');
+	$erreurs=[];
+   afficher_formulaire(saisie([]), $erreurs);
+	
 }
 
 function action_enregistrer(): void
