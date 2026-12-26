@@ -102,7 +102,7 @@ function action_enregistrer(): void
 	$pdo->beginTransaction();
 	//try {
 		$maj = $pdo->prepare("UPDATE equipements SET etat = 'Prêté' WHERE id = ? AND etat = 'Disponible'");
-		$maj->execute([$id]);
+		$maj->execute([$saisie['id']]);
 		if ($maj->rowCount() === 1) {
 			$pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (?, ?, ?, ?, ?, ?)')
 				->execute([$saisie['id'], $saisie['nom_emprunteur'], $saisie['email'],
