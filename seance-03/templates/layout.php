@@ -26,7 +26,11 @@
 	  </div>
 	</nav>
   </header>
-
+<?php if ($message_succes): ?>
+  <div class="container px-4 mt-3">
+    <div class="alert alert-success mb-0"><?= e($message_succes) ?></div>
+  </div>
+<?php endif; ?>
 <?php
 echo $contenu;
 ?>

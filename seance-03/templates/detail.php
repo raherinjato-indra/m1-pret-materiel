@@ -4,13 +4,6 @@
     <?php if (!$equipement): ?>
       <div class="alert alert-danger" role="alert">Équipement introuvable.</div>
     <?php else: ?>
-	  <?php if ($isok): ?>
-	    <div class="alert alert-success"> 
-	     <ul class="mb-0">
-           <li><?= $isok == 'retour' ? 'Retour enregistré' : 'Prêt envoyé'?></li>
-         </ul>
-	    </div>
-	  <?php endif; ?>
 	<div class="card mb-4">
       <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">

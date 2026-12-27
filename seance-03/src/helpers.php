@@ -50,8 +50,20 @@ function vue($gabarit, $donnees, $titre) : void
     $contenu = ob_get_clean();
 
     $page = chemin_courant();
+	
+	// il faut qu'il ne s'affiche qu'une fois et le message sera appelable depuis le .php par $message_succes
+    $message_succes = $_SESSION['confirmationMessage'] ?? null;
+    unset($_SESSION['confirmationMessage']);
+	// il faut qu'il ne s'affiche qu'une fois
+	
     require RACINE . '/templates/layout.php';
 }
+
+function setConfirmationMessage(string $message): void
+{
+    $_SESSION['confirmationMessage'] = $message;
+}
+
 
 function rediriger($chemin)
 {

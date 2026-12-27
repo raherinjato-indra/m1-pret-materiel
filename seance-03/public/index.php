@@ -12,5 +12,6 @@
   include __DIR__ . '/../src/router.php'; 
   include __DIR__ . '/../src/helpers.php';
   include __DIR__ . '/../src/actions.php';
+  session_start();
   repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
   

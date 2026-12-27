@@ -41,7 +41,8 @@ function action_liste(): void
 function action_detail(int $id): void
 {
 	$equipement = false;
-	$isok = trim($_GET['isok'] ?? '');
+	//efa nsolona anaty session
+	//$isok = trim($_GET['isok'] ?? '');
 	
 	$prets= [];
 	$preparedStatment = connecter()->prepare('SELECT * FROM equipements WHERE id = ?');
@@ -56,7 +57,7 @@ function action_detail(int $id): void
 	}
 
     
-	vue('detail', ['equipement' => $equipement, 'prets' => $prets,'isok'=>$isok], $equipement['designation']);
+	vue('detail', ['equipement' => $equipement, 'prets' => $prets], $equipement['designation']);
 }
 
 function action_accueil(): void
@@ -115,7 +116,8 @@ function action_enregistrer(): void
 	}*/
 
 	//echo 'sdq';
-    rediriger('/equipements/' . $saisie['id'].'?isok=1');
+	setConfirmationMessage('Prêt enregistré');
+    rediriger('/equipements/' . $saisie['id']);
 }
 
 function action_retour(int $id): void
@@ -150,7 +152,8 @@ function action_retour(int $id): void
 		$pdo->rollBack();
 		erreur(500, "Une erreur s'est produite lors de l'action");
 	}
-	 rediriger('/equipements/' . $pret['equipement_id'].'?isok=retour');
+	setConfirmationMessage('Retour enregistré');
+	rediriger('/equipements/' . $pret['equipement_id'].'?isok=retour');
 }
 
 //////////////////////// UTILITAIRES//////////////////////////////////////// 
