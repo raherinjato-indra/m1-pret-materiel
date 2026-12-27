@@ -54,11 +54,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse : 
+> Réponse : public/index.php  
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers sensibles ne doivent pas se trouver dans le dossier public car ils seront téléchargeable depuis le navigateur.
 
 ---
 
@@ -66,24 +66,25 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 | |
+| `GET /equipements/` | 200 | |
+| `GET /equipements/3?q=x` | 200 | |
+| `GET /equipements/999` | 404 | |
+| `GET /equipements/abc` | 404 | |
+| `POST /equipements` | 405 | |
+| `GET /prets/3/retour` | 405 | |
+| `POST /prets/3/retour` (prêt déjà rendu) | Premier retour du prêt 303 car non encore rendu, dans le 2em test du meme url: 409 | |
+| `GET /index.php` | 404 | |
 
 ---
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite >  on peut telecharger la base
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404
+- **Explication du risque** : php -S localhost:8000 -t public on pointe le repertoire public comme cible et dedans il n'y a que index.html. Dans le on met d'autres fichiers que index.html, on peut alors avec directement acces a ce ficher pas url car par defaut le serveur va chercher ce fichier en premier et s'il le trouve pas il va chercher à executer index.html et puis index.php
 - **Règle d'architecture retenue** :
+Seul le dossier public/ est accessible depuis le web et doit juste contenir des fichiers non sensibles comme des images, css, javascript.
 
 ---
 
@@ -93,9 +94,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie / niveau** : 7 
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : verifies l'integralite de mon code
 - **Réponse retenue (résumé)** :
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
