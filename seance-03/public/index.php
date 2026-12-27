@@ -17,5 +17,6 @@
  	
   log_url();
   
+  rediriger_anciennes_adresses(chemin_courant());
   repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
   

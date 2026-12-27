@@ -94,9 +94,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : 7 
+- **Partie / niveau** : partie 
 - **Essai seul avant le prompt (durée, résultat)** : 
-- **Prompt envoyé** : verifies l'integralite de mon code
+- **Prompt envoyé** : 
 - **Réponse retenue (résumé)** :
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
@@ -122,13 +122,15 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
 
+| success message ne s'affiche que sur un url | pb bloc utilié seulement sur detail.php | migration vers layout.html | |
+| ficher .log ne se cree pas dans certans cas | a ete creer dans helpers et utilise sur un action  | utiliser sur index.php directement pour ne pas confondre un truc global et un truc fait distinctement | |
+| .....| tsy azoko fa naninona ty no partie 6? en plus efa vita le code tsy tadidy daholo ny erreurs azo tao de tsy afaka journalisena daholo!!!!! | tena tokony asina soratra ao amle TP-seance-03-point-entree-unique hoe ataovy ato ny erreuranareo | afindra any am fichier hafa angamba hoe inona daholo ny erreurs azo tao |
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A B C D
 - **Démarche suivie** :
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
 - **Limites constatées** :

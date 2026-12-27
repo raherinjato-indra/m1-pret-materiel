@@ -65,12 +65,13 @@ function setConfirmationMessage(string $message): void
 }
 
 
-function rediriger($chemin)
+function rediriger($chemin, int $code = 303) : void
 {
 	// 301 (Moved Permanently), 302 (Found), 303 (See Other), 304 (Not Modified).et 307 (Temporary Redirect) 
-	header('Location: ' . url($chemin), true, 303);
+	header('Location: ' . url($chemin), true, $code);
     exit;
 }
+
 function erreur(int $erreurno, string $message )
 {
 	http_response_code($erreurno);
@@ -93,6 +94,22 @@ function log_url(): void{
         parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),   // chemin
         http_response_code()                                // code de réponse
    );
-   var_dump($urlog);
-    file_put_contents(LOG_FILE, $urlog , FILE_APPEND | LOCK_EX);
+   //var_dump($urlog);
+   file_put_contents(LOG_FILE, $urlog , FILE_APPEND | LOCK_EX);
+}
+
+function rediriger_anciennes_adresses(string $chemin): void
+{
+    if ($chemin === '/liste.php') {
+        $requete = http_build_query($_GET);
+        rediriger('/equipements' . ($requete === '' ? '' : '?' . $requete), 301);
+    }
+	
+	// details.php?equipement=1 na ?id=1
+    $id = $_GET['id'] ?? '';
+	$equipement = $_GET['equipement'] ?? '';
+    if ($chemin === '/detail.php') {
+		if(is_string($id) && ctype_digit($id))
+			rediriger('/equipements/' . $id, 301);
+    }
 }
