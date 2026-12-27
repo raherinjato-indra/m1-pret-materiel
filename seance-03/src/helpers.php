@@ -65,7 +65,7 @@ function setConfirmationMessage(string $message): void
 }
 
 
-function rediriger($chemin, int $code = 303) : void
+function rediriger($chemin, int $code = 303) : never
 {
 	// 301 (Moved Permanently), 302 (Found), 303 (See Other), 304 (Not Modified).et 307 (Temporary Redirect) 
 	header('Location: ' . url($chemin), true, $code);
@@ -107,7 +107,7 @@ function rediriger_anciennes_adresses(string $chemin): void
 	
 	// details.php?equipement=1 na ?id=1
     $id = $_GET['id'] ?? '';
-	$equipement = $_GET['equipement'] ?? '';
+
     if ($chemin === '/detail.php') {
 		if(is_string($id) && ctype_digit($id))
 			rediriger('/equipements/' . $id, 301);

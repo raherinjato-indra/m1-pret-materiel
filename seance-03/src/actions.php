@@ -3,13 +3,13 @@ const ETATS = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 
 
 function action_liste(): void
 {
-	$q = trim($_GET['q'] ?? '');
+	$q = champ($_GET, 'q');
 	$etat = in_array($_GET['etat'] ?? '', array_keys(ETATS), true) ? $_GET['etat'] : '';
 	
 	$conditions_sql = [];
 	$params = [];
 	if ($q !== '') {
-		$conditions_sql[] = "designation LIKE ? ";
+		$conditions_sql[] = "designation LIKE ? ESCAPE '!'";
 		$params[] = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $q) . '%';
 	}
 
@@ -153,7 +153,7 @@ function action_retour(int $id): void
 		erreur(500, "Une erreur s'est produite lors de l'action");
 	}
 	setConfirmationMessage('Retour enregistré');
-	rediriger('/equipements/' . $pret['equipement_id'].'?isok=retour');
+	rediriger('/equipements/' . $pret['equipement_id']);
 }
 
 //////////////////////// UTILITAIRES//////////////////////////////////////// 

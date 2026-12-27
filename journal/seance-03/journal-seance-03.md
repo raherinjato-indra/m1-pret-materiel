@@ -36,11 +36,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 1 | 1 | mise en place de l'environnement:  index.php, helpers.php, config.php | savoir quel code passe | |
-| 2 | 2 | mise en place routes.php, router.php, action.php et assemblage dans index.php | comprendre la logique du code | tester petit a petit les parties du codes pour savoir quelle fonction utiliser après faire du puzzle |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 3 | 2 | mise en place routes.php, router.php, action.php et assemblage dans index.php | comprendre la logique du code | tester petit a petit les parties du codes pour savoir quelle fonction utiliser après faire du puzzle |
+| 8 | 3 | migrer l'application | problème de coherence entre vue et les fonctionnalites php, modification de certains algorithme notamment celui du recherche  qui contient le defi dans la sceance 2 | debuger pas à pas pour que plus d'erreus ne s'affichent |
+| 1 | 4 |  Tests URLS | | |
+| 1 | 5 | Experience data/pret.sqlite dans public/ | Alert critique niveau maximal la base devient téléchargeable | retour en arrière |
+| 4 | 6 |  Defi A: modification des valeurs dans routes.php B: Message de confirmation à afficher qu'une seule fois et utilisation de la session php C: creation de data/acces.log et renseignements des Urls appelées D: création de rédirection pour les urls liste.php et detail.php  | pb de comprension du sujet. j'ai mis du temps à comprendre que c'était l'url dans routes.php qu'il fallait changer D: les parametres sont differements gérés selon les 2 pages | vaut mieux toujours faire un cahier des charges un peu plus précis D: il faut une fonction pour la redirection et tester les attributs, pour liste.php on reprend juste les attributs en url et on les remets dans /equipements |
 
 ### Questions posées par le TP
 
@@ -90,31 +90,133 @@ Seul le dossier public/ est accessible depuis le web et doit juste contenir des 
 
 ## 5. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
+ 
 
 ### Échange n° 1
 
-- **Partie / niveau** : partie 
-- **Essai seul avant le prompt (durée, résultat)** : 
-- **Prompt envoyé** : 
+- **Partie / niveau** : Partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 30min et durée traitement IA 2 sec
+- **Prompt envoyé** :  dans php à quoi servent ob_start();  et ob_get_clean(); et donnes moi une exemple 
 - **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+<?php
+
+ob_start();
+
+echo "Bonjour, ";
+echo "ce texte est capturé.";
+
+$contenu = ob_get_clean();
+
+// Ici, rien n'a encore été envoyé au navigateur
+echo strtoupper($contenu);
+
+
+- **Réponse rejetée ou modifiée, avec la raison** : 
+<?php
+
+function renderTemplate(string $path, array $data = []): string
+{
+    extract($data, EXTR_SKIP);
+
+    ob_start();
+    require $path;
+    return ob_get_clean();
+}
+$html = renderTemplate(__DIR__ . '/carte.php', ['titre' => 'PHP Output Buffering']);
+
+modifié car notre besoin est un peu different meme si c'est intéréssant
+- **Vérification effectuée (documentation, test, relecture du code)** : 
+function vue($gabarit, $donnees, $titre) : void
+{
+	extract($donnees, EXTR_SKIP);
+    ob_start();
+    require RACINE . '/templates/' . $gabarit . '.php';
+    $contenu = ob_get_clean();
+
+    $page = chemin_courant();
+	
+	// il faut qu'il ne s'affiche qu'une fois et le message sera appelable depuis le .php par $message_succes
+    $message_succes = $_SESSION['confirmationMessage'] ?? null;
+    unset($_SESSION['confirmationMessage']);
+	// il faut qu'il ne s'affiche qu'une fois
+	
+    require RACINE . '/templates/layout.php';
+}
 - **Apprentissage (une phrase, avec vos mots)** :
+Réponse et explication très rapide.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 9
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
+- **Prompt envoyé** : peux-tu vérfier mon code?
+- **Réponse retenue (résumé)** : 
+J’ai testé votre code. Les routes, le prêt, le retour et le message unique fonctionnent, mais il y a trois problèmes à corriger.
+
+1. Le journal note toujours 200. log_url() est appelée au début, avant que le code de réponse soit connu. Dans mon test, une page en 404 a été écrite avec 200. Dans public/index.php, remplacez log_url(); par :
+
+php
+register_shutdown_function('log_url');
+
+Votre fonction log_url() ne change pas.
+
+2. Les anciennes adresses répondent 404. public/liste.php et public/detail.php ne sont pas dans l’archive. Créez les deux avec ce contenu :
+
+php
+<?php
+require __DIR__ . '/index.php';
+
+3. ESCAPE '!' a disparu dans action_liste() :
+
+php
+$conditions_sql[] = "designation LIKE ? ESCAPE '!'";
+
+Petites retouches
+
+/equipements?q[]=a provoque une erreur fatale. Utilisez votre fonction champ() :
+php
+$q = champ($_GET, 'q');
+Dans action_retour(), .'?isok=retour' ne sert plus, puisque le message passe par la session. Retirez-le.
+Dans rediriger_anciennes_adresses(), $equipement est lu mais jamais utilisé. Si vous voulez accepter detail.php?equipement=1, comme le dit votre commentaire :
+php
+$id = $_GET['id'] ?? $_GET['equipement'] ?? '';
+
+Sinon, supprimez la ligne.
+
+rediriger() se termine par exit : son type de retour est plus juste avec : never qu’avec : void.
+
+Après les corrections, testez curl -i http://localhost:8000/equipements/999, puis vérifiez que data/acces.log indique bien 404.
+
+- **Réponse rejetée ou modifiée, avec la raison** :   
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
+je ne sais pas quoi dire. Le truc il est tellement puissant que ca fait peur de ne pas savoir bien le métriser. C'est comme un robot armé de fusil de chasse, tu ne sais pas quand est-ce qu'il va te tirer dessus. 
+Pourrais-je vraiment confier mes dev à gemini au détriment de la sécurité?
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
----
+### Échange n° 3
+
+- **Partie / niveau** : 9
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : peux-tu re-vérfier mon code?
+- **Réponse retenue (résumé)** :
+Votre code passe tous les tests que j’ai lancés : pages, erreurs 404, 405 et 409, redirections 301, prêt, retour, messages de confirmation et journal. Aucune erreur PHP n’est apparue.
+
+Vos deux retouches sont bonnes : : never sur rediriger() et la suppression de $equipement.
+
+Il reste seulement du facultatif : le fuseau horaire dans config.php et les lignes de débogage en commentaire.
+
+Avant de rendre :
+
+Lancez php init.php pour repartir des données initiales.
+Supprimez data/acces.log.
+Relisez vue(), repartir() et action_enregistrer() pour pouvoir les expliquer.
+- **Réponse rejetée ou modifiée, avec la raison** : Il reste seulement du facultatif : le fuseau horaire dans config.php et les lignes de débogage en commentaire. >Pourquoi devrais-je mettre mon fuseau alors que le fichier n'est pas encore hébergé?
+- **Réponse rejetée ou modifiée, avec la raison** :   
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+C'est mauvais de demander l'IA sans connaitre son code 
 
 ## 6. Erreurs et corrections
 
@@ -131,61 +233,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 7. Défi de niveau 3 (si réalisé)
 
 - **Défi choisi** (A, B, C ou D) : A B C D
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
-
+- **Démarche suivie** : Bien analyser le sujet et les donnes puis developper les modules 1 à 1 
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Defi A 1.png, Defi A 2.png, Defi B.png, Defi B actualisation page.png, Defi C 1.png, Defi C 2.png, defi d 1.png, defi d 2.png, defi d3.png, Defi d 4.png
+- **Limites constatées** : A. Le nom entre accolades src/routes.php doit être identique à celui du paramètre de l’action, sinon erreur. | B: Les messages dépendent du cookie de session : si les cookies sont bloqués, alors pas d'affichage. |  C:  Le fichier log grossit sans limite au fil du temps | D: limité urls liste.php et detail.php seulement, il faudrait rendre aussi paramétrable
+ 
 ---
 
 ## 8. Auto-évaluation finale (sans IA, de mémoire)
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Un poind d'entrée unique c'est le fait de n'avoir qu'un seule fichier accessible publiquement pour toutes les pages du site. Il résout: un problème de sécurité amélioré car on ne dit plus que c'est du php en enlevant les .php à la fin de l'url, et il facilite le traitement en commun des pages
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> car on fait  php -S localhost:8000 -t public
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> $_SERVER['REQUEST_URI'] content l'URI et les parametres exemple : /equipements?q=cam&etat=Disponible. On isole le chemin avec parse_url($uri, PHP_URL_PATH)
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+>  404: page not found ,  405: la methode est non alloué pour l'url
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> Ils permettent de récupérer le HTML du gabarit dans une variable au lieu de l’envoyer tout de suite au navigateur.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Toutes les fonctions commencent à avoir des dependances cachées. Dans le fichier actions.php, il y a melange entre requetes et procedures.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le point d’entrée unique. Toutes les requêtes passent par public/index.php, et index.php charge le nécessaire une seule fois. Puis le routeur choisit l’action (la fonction dans action.php) selon la méthode et le chemin demandé depuis la requete url. ob_start(); commencer une mise en tampon et ob_get_clean(); retourne tout en objet
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :register_shutdown_function('log_url'); que l'IA m'a recommandé.
+- **Part du travail assistée par l'IA** (estimation en %) : 10
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1.  Aucune authentification.
+  2. SQL et traitements mélangés dans avec le métier
+  3. Il faudrait que les validateurs de formulaire soient mieux gérer. Fichier action.php deviendra deplus en plus long à cette axe et deviendra petit à petit illisible.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | x | ☐ |
+| Écrire une expression régulière simple | ☐ | x | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | x | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | x | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | x | ☐ | ☐ |
 
 ---
 
