@@ -84,3 +84,15 @@ function dateFr($date): string{
 		return date('d/m/Y', strtotime($date));
 	return '';
 }
+
+function log_url(): void{
+  $urlog = sprintf(
+        "%s %s %s %d\n",
+        date('Y-m-d H:i:s'),                                // date
+        $_SERVER['REQUEST_METHOD'],                         // méthode
+        parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH),   // chemin
+        http_response_code()                                // code de réponse
+   );
+   var_dump($urlog);
+    file_put_contents(LOG_FILE, $urlog , FILE_APPEND | LOCK_EX);
+}
