@@ -1,0 +1,51 @@
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: #222E76;
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-success-rgb: 118, 183, 41;
+  --bs-link-color: #222E76;
+  --bs-link-color-rgb: 34, 46, 118;
+  --bs-link-hover-color: #1B255E;
+  --bs-link-hover-color-rgb: 27, 37, 94;
+}
+
+/* Liens éclaircis pour rester lisibles sur fond sombre */
+[data-bs-theme="dark"] {
+  --bs-primary: #222E76;
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-success-rgb: 118, 183, 41;
+  --bs-link-color: #9AA5E8;
+  --bs-link-color-rgb: 154, 165, 232;
+  --bs-link-hover-color: #BAC2F0;
+  --bs-link-hover-color-rgb: 186, 194, 240;
+}
+.btn-outline-primary{
+	--bs-btn-color: #222E76;
+    --bs-btn-border-color: #222E76;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #222E76;
+    --bs-btn-hover-border-color: #222E76;
+    --bs-btn-focus-shadow-rgb: 13, 110, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #222E76;
+    --bs-btn-active-border-color: #222E76;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #222E76;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #222E76;
+    --bs-gradient: none;
+}
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #222E76;
+  --bs-btn-border-color: #222E76;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #1B255E;
+  --bs-btn-hover-border-color: #1B255E;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #1B255E;
+  --bs-btn-active-border-color: #1B255E;
+  --bs-btn-disabled-bg: #222E76;
+  --bs-btn-disabled-border-color: #222E76;
+  --bs-btn-focus-shadow-rgb: 34, 46, 118;
+}
