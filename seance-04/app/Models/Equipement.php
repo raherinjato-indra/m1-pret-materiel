@@ -2,9 +2,11 @@
 namespace App\Models;
 
 use App\Core\Database;
+use PDO;
 
 class Equipement
 {
+	public const ETATS = ['Disponible', 'Prêté', 'En panne'];
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM equipements WHERE id = :id');

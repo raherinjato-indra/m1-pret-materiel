@@ -6,23 +6,25 @@ class Router
     public function __construct(private array $routes)
     {
     }
+	
 	function construire_motif(string $route): string
 	{
 		return '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>\d+)', $route) . '$#';
 	}
-	/*repartir('GET','/equipements/3', le_array_ao_routes.php)*/
-	function repartir(string $methode, string $chemin, array $routes): void
+	
+	/*repartir('GET','/equipements/3', le_array_ao_routes.php) mmoiva total lasa request*/
+	function repartir(Request $requete): void
 	{
 		$chemin_connu = false;
 
-		foreach ($this->routes as [$methode_route, [$classe, $action] ]) {
+		foreach ($this->routes as [$methode_route, $route, [$classe, $action] ]) {
 			//$trouve ny valeur retour n preg_match eto le maka anle 3
-			if (preg_match(construire_motif($motif), $chemin, $trouve) !== 1) {
+			if (preg_match($this->construire_motif($route), $requete->chemin(), $trouve) !== 1) {
 				continue;
 			}
 			$chemin_connu = true;
 
-			if ($methode_route !== $methode) {
+			if ($methode_route !== $requete->methode()) {
 				continue;
 			}
 		

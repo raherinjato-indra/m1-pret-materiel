@@ -1,9 +1,9 @@
 <?php
 namespace App\Core;
 
-class Router
+class Controller
 {
-    public function __construct(private array $routes)
+    public function __construct(protected Request $requete)
     {
     }
 	
