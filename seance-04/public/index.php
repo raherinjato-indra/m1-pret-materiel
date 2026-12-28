@@ -6,5 +6,7 @@ require RACINE . '/app/helpers.php';
 use App\Core\Request;
 use App\Core\Router;
 
+session_start();
+
 $routeur = new Router(require RACINE . '/config/routes.php');
 $routeur->repartir(new Request());
