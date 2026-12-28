@@ -7,13 +7,13 @@ class Router
     {
     }
 	
-	function construire_motif(string $route): string
+	private function construire_motif(string $route): string
 	{
 		return '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>\d+)', $route) . '$#';
 	}
 	
 	/*repartir('GET','/equipements/3', le_array_ao_routes.php) mmoiva total lasa request*/
-	function repartir(Request $requete): void
+	public function repartir(Request $requete): void
 	{
 		$chemin_connu = false;
 
