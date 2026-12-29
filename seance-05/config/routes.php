@@ -9,3 +9,4 @@ Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class, 'deta
 Flight::route('GET /prets/nouveau', [PretController::class, 'formulaire']);
 Flight::route('GET /prets/nouveau/@id:[0-9]+', [PretController::class, 'formulaire']);
 Flight::route('POST /prets/nouveau', [PretController::class, 'enregistrer']);
+Flight::route('POST /prets/@id:[0-9]+/retour', [PretController::class, 'retour']);
