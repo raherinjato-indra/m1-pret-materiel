@@ -46,3 +46,22 @@ function champ_post(string $cle): string
     $valeur = Flight::request()->data->$cle ?? '';
     return is_string($valeur) ? trim($valeur) : '';
 }
+
+function confirmer(string $message): void
+{
+    $_SESSION['confirmation'] = $message;
+}
+
+function rediriger(string $chemin): never
+{
+    Flight::redirect(url($chemin), 303);
+    exit;
+}
+
+function erreur(int $code, string $message): never
+{
+    ob_start();
+    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+    Flight::halt($code, ob_get_clean());
+    exit;
+}

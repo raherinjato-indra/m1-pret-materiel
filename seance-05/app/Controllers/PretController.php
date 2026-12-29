@@ -21,14 +21,15 @@ class PretController
         }
 
         if (!Pret::enregistrer($valeurs)) {
-            $this->erreur(409, "Cet équipement n'est plus disponible.");
+            erreur(409, "Cet équipement n'est plus disponible.");
         }
         confirmer('Prêt enregistré');
         rediriger('/equipements/' . $valeurs['id']);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+		$id = (int) $id;
         $pret = Pret::trouver($id) ?: $this->erreur(404, 'Prêt introuvable.');
         if ($pret['date_retour_effective'] !== null) {
             $this->erreur(409, 'Ce prêt est déjà retourné.');

@@ -5,6 +5,8 @@ require RACINE . '/app/helpers.php';
 
 Flight::set('flight.views.path', RACINE . '/app/Views');
 
+session_start(); // message de confirmation
+
 require RACINE . '/config/routes.php';
 
 Flight::set('flight.debug', true);
