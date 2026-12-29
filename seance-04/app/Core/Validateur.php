@@ -5,6 +5,7 @@ use DateTime;
 
 class Validateur
 {
+	//le ho afficherna anaty html
     private array $erreurs = [];
 	//ny regle de natao anaty  $invalides daholo ze invalide rehetra ex $invalides['nom_emprunteur']
     private array $invalides = [];
@@ -39,6 +40,7 @@ class Validateur
         return !isset($this->invalides[$champ]);
     }
 
+		
     public function erreurs(): array
     {
         return $this->erreurs;

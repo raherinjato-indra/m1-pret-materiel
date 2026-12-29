@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\Validateur;
 use DateTime;
 use Throwable;
 
@@ -25,7 +26,7 @@ class Pret
 
     public static function valider(array $valeurs): array
     {
-        $erreurs = [];
+       /* $erreurs = [];
         if ($valeurs['nom_emprunteur'] === '') {
             $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
         }
@@ -44,7 +45,24 @@ class Pret
             $erreurs[] = 'Le retour prévu ne peut pas précéder la sortie.';
         }elseif (self::dateValide($valeurs['date_sortie']) && (new DateTime($valeurs['date_sortie']))->diff(new DateTime($valeurs['date_retour']))->days > 14) {
 			$erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
-		}
+		}*/
+		
+        $v = (new Validateur($valeurs))
+            ->champ_obligatoire('nom_emprunteur', "Le nom de l'emprunteur est obligatoire.")
+            ->champ_email('email', "L'adresse e-mail n'est pas valide.")
+            ->champ_date('date_sortie', "La date de sortie n'est pas valide.")
+            ->champ_date('date_retour', "La date de retour prévu n'est pas valide.");
+        $erreurs = $v->erreurs();
+		
+		 if ($v->estValide('date_sortie') && $v->estValide('date_retour')) {
+            $sortie = new DateTime($valeurs['date_sortie']);
+            $retour = new DateTime($valeurs['date_retour']);
+            if ($retour < $sortie) {
+                $erreurs[] = 'Le retour prévu ne peut pas précéder la sortie.';
+            } elseif ($sortie->diff($retour)->days > 14) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+            }
+        }
         return $erreurs;
     }
 
