@@ -30,21 +30,21 @@ class PretController
     public function retour(string $id): void
     {
 		$id = (int) $id;
-        $pret = Pret::trouver($id) ?: $this->erreur(404, 'Prêt introuvable.');
+        $pret = Pret::trouver($id) ?: erreur(404, 'Prêt introuvable.');
         if ($pret['date_retour_effective'] !== null) {
-            $this->erreur(409, 'Ce prêt est déjà retourné.');
+            erreur(409, 'Ce prêt est déjà retourné.');
         }
 
         $date = champ_post('date_retour_effective');
         if (!Pret::dateRetourValide($pret, $date)) {
-            $this->erreur(422, 'Date de retour invalide.');
+            erreur(422, 'Date de retour invalide.');
         }
 
         if (!Pret::rendre($id, $date)) {
-            $this->erreur(409, 'Ce prêt est déjà retourné.');
+            erreur(409, 'Ce prêt est déjà retourné.');
         }
-        $this->confirmer('Retour enregistré');
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        confirmer('Retour enregistré');
+        rediriger('/equipements/' . $pret['equipement_id']);
     }
 
      private function valeurs(): array
