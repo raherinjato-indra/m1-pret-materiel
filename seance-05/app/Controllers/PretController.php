@@ -4,7 +4,7 @@ namespace App\Controllers;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController 
+class PretController
 {
     public function formulaire(string $id = '0'): void
     {
@@ -29,7 +29,7 @@ class PretController
 
     public function retour(string $id): void
     {
-		$id = (int) $id;
+        $id = (int) $id;
         $pret = Pret::trouver($id) ?: erreur(404, 'Prêt introuvable.');
         if ($pret['date_retour_effective'] !== null) {
             erreur(409, 'Ce prêt est déjà retourné.');
@@ -47,7 +47,7 @@ class PretController
         rediriger('/equipements/' . $pret['equipement_id']);
     }
 
-     private function valeurs(): array
+    private function valeurs(): array
     {
         return [
             'id'             => (int) champ_post('equipement'),

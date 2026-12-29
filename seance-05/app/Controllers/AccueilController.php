@@ -3,7 +3,7 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 
-class AccueilController 
+class AccueilController
 {
     public function index(): void
     {

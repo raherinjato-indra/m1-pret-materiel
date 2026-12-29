@@ -5,7 +5,7 @@ use App\Models\Equipement;
 use Flight;
 use App\Models\Pret;
 
-class EquipementController 
+class EquipementController
 {
     public function liste(): void
     {
@@ -22,13 +22,13 @@ class EquipementController
             'etats'       => Equipement::ETATS,
             'q'           => $q,
             'etat'        => $etat,
-        ], 'Équipement');
+        ], 'Équipements');
     }
 
     public function detail(string $id): void
     {
-		$id = (int) $id; // Flight transmet les paramètres en texte
-        $equipement = Equipement::trouver($id) ?: $this->erreur(404, 'Équipement introuvable.');
+        $id = (int) $id; // Flight transmet les paramètres en texte
+        $equipement = Equipement::trouver($id) ?: erreur(404, 'Équipement introuvable.');
 
         vue('detail', [
             'equipement' => $equipement,
