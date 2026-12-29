@@ -57,11 +57,11 @@ Quelle différence entre `self::` et `$this->` ? > Il n'y a pas de $this dans un
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : Parce que le routeur l’appelle de l’extérieur, pour les erreurs 404 et 405
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : On appelle juste les classes modeles et on fait les tests directement dessus sans passer par les URLs le reste du squelette (Router, Contrôlers, Vues, Request) n'est pas inclu dans le test.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
