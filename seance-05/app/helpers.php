@@ -40,3 +40,9 @@ function vue(string $gabarit, array $donnees, string $titre): void
         'message_succes' => $message_succes,
     ]);
 }
+
+function champ_post(string $cle): string
+{
+    $valeur = Flight::request()->data->$cle ?? '';
+    return is_string($valeur) ? trim($valeur) : '';
+}
