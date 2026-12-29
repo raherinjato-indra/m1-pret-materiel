@@ -52,6 +52,13 @@ $pret = Pret::deEquipement(1)[0];   // le plus récent
 verifier(Pret::rendre($pret['id'], '2027-01-11'), 'rendre() le prêt');
 verifier(Equipement::trouver(1)['etat'] === 'Disponible', "l'équipement revient à « Disponible »");
 
+register_shutdown_function(function () use ($base_test): void {
+    Database::fermer();
+    if (is_file($base_test)) {
+        unlink($base_test);
+    }
+});
+
 // 5. code de sortie
 echo PHP_EOL . "Échecs : $echecs" . PHP_EOL;
 exit($echecs > 0 ? 1 : 0);
