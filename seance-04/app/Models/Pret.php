@@ -48,10 +48,10 @@ class Pret
 		}*/
 		
         $v = (new Validateur($valeurs))
-            ->champ_obligatoire('nom_emprunteur', "Le nom de l'emprunteur est obligatoire.")
-            ->champ_email('email', "L'adresse e-mail n'est pas valide.")
-            ->champ_date('date_sortie', "La date de sortie n'est pas valide.")
-            ->champ_date('date_retour', "La date de retour prévu n'est pas valide.");
+            ->obligatoire('nom_emprunteur', "Le nom de l'emprunteur est obligatoire.")
+            ->email('email', "L'adresse e-mail n'est pas valide.")
+            ->date('date_sortie', "La date de sortie n'est pas valide.")
+            ->date('date_retour', "La date de retour prévu n'est pas valide.");
         $erreurs = $v->erreurs();
 		
 		 if ($v->estValide('date_sortie') && $v->estValide('date_retour')) {

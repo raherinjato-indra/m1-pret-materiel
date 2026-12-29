@@ -15,20 +15,20 @@ class Validateur
     }
 	
 	/* champ_obligatoire c à d champ non '' */
-    public function champ_obligatoire(string $champ, string $message): self
+    public function obligatoire(string $champ, string $message): self
     {
         return $this->regle($champ, trim((string) ($this->valeurs[$champ] ?? '')) !== '', $message);
     }
 
 	/* champ_email c à d FILTER_VALIDATE_EMAIL '' */
-    public function champ_email(string $champ, string $message): self
+    public function email(string $champ, string $message): self
     {
         $valeur = $this->valeurs[$champ] ?? '';
         return $this->regle($champ, filter_var($valeur, FILTER_VALIDATE_EMAIL) !== false, $message);
     }
 
     // format attendu : AAAA-MM-JJ
-    public function champ_date(string $champ, string $message): self
+    public function date(string $champ, string $message): self
     {
         $valeur = (string) ($this->valeurs[$champ] ?? '');
         $date = DateTime::createFromFormat('!Y-m-d', $valeur);
