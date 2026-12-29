@@ -95,10 +95,47 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Partie / niveau** : Partie 7
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : verifie mon code
 - **Réponse retenue (résumé)** :
+Voici les corrections.
+
+1. La vérification de disponibilité a disparu (app/Models/Pret.php, valider()). Elle est restée dans le bloc mis en commentaire. Ajoutez après $erreurs = $v->erreurs(); :
+
+php
+if (!Equipement::estDisponible($valeurs['id'])) {
+    $erreurs[] = 'Choisissez un équipement disponible.';
+}
+
+2. La base temporaire n’est plus supprimée. Dans tests/modeles.php, après les lignes use, remettez :
+
+php
+use App\Core\Database;   // seulement si cette ligne manque
+
+register_shutdown_function(function () use ($base_test): void {
+    Database::fermer();
+    if (is_file($base_test)) {
+        unlink($base_test);
+    }
+});
+
+Et dans app/Core/Database.php, remettez la méthode qu’elle utilise :
+
+php
+public static function fermer(): void
+{
+    self::$pdo = null;
+}
+
+3. EquipementController.php n’est pas en UTF-8. Convertissez-le (Notepad++ : Encodage → Convertir en UTF-8) et vérifiez les « É ».
+
+À vérifier
+
+Supprimez le grand bloc /* ... */ de valider().
+dateValide() répète la règle de Validateur. Vous pouvez la supprimer et revenir à Validateur dans dateRetourValide().
+
+Après les corrections, php tests/modeles.php doit afficher Échecs : 0.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
@@ -133,8 +170,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : creation Validateur.php et utilisation dans Pret.php
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
 - **Limites constatées** :
 
@@ -144,51 +181,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+>  Modèle : il gère les données.
+> Vue: elle affiche en html les données.
+> Contrôleur: il prend la requête, appelle le modèle, choisit la vue, rattache les données selon la vue, fait redirection.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le modèle est séparé de la Vue et du contrôleur.
+
+> la Vue n'affiche que les données du contrôleur.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Il associe une classe à un fichier exemple App\Models\Pret dans app/Models/Pret.php
+> et evite de faire un require pour chaque classe
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> On test un modèle sans passer par le navigateur car c'est rapide, c'est un test modulaire et les tests sont bien définis et facile à suivre.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Méthode static appartient à la classe. Méthode d'instance appartient à l'objet accessible via $this
+
+public static function trouver(int $id): array|false
+
+public function methode(): string
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Dans le cas de changements dans la base de données soit rajout de nouveau entité, on supprime tout.
+> On utilise des tableaux comme retour dans les Modeles.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : MVC: Modele gère les données de la base , Vue: affiche juste les données et formulaires, Contrôleur: courtier entre la vue et la base et traite les données.
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 10
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. La Validation
+  2. autoload.php ?
+  3. Routeur.php ?
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | X | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | X | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | X | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | X | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | X | ☐ |
 
 ---
 
