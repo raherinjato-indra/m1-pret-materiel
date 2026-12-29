@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU000075 |
 | **Nom et prénom** | RAHERINJATO Indra |
-| **Date** | 23/12/2026 |
+| **Date** | 28/12/2026 |
 | **Durée réelle** | 1,5j |
 | **Dépôt public** | https://github.com/raherinjato-indra/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
