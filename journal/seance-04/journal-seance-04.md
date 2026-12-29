@@ -65,7 +65,7 @@ Quelle différence entre `self::` et `$this->` ? > Il n'y a pas de $this dans un
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Seule app\Models\Pret.php est modifié. Dans la séance 2 c'est seulement un fichier aussi qui est formulaire.php mais dans Pret.php le test est dans une fonction ne dependant de rien et utilisable à volonter.
 
 ---
 
@@ -73,19 +73,19 @@ Quelle différence entre `self::` et `$this->` ? > Il n'y a pas de $this dans un
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | la commande n'affiche rien sous Git Bash | oui |
+| `grep -rn "Database" app/Controllers app/Views` | la commande n'affiche rien sous Git Bash | oui |
+| `grep -rnE "echo|<html|<div" app/Models` | la commande n'affiche rien sous Git Bash | oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | la commande n'affiche rien sous Git Bash | oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | oui | |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : elseif (self::dateValide($valeurs['date_sortie']) && (new DateTime($valeurs['date_sortie']))->diff(new DateTime($valeurs['date_retour']))->days > 14) {$erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';} dans app\Models\Pret.php
+- **Même modification dans la séance 2 : fichiers concernés** :  formulaire.php
+- **Conclusion sur la séparation des responsabilités** : Lisibilité du code ++ et tests unitaire par module faisable
 
 ---
 

@@ -42,7 +42,9 @@ class Pret
             $erreurs[] = "La date de retour prévu n'est pas valide.";
         } elseif (self::dateValide($valeurs['date_sortie']) && $valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'Le retour prévu ne peut pas précéder la sortie.';
-        }
+        }elseif (self::dateValide($valeurs['date_sortie']) && (new DateTime($valeurs['date_sortie']))->diff(new DateTime($valeurs['date_retour']))->days > 14) {
+			$erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+		}
         return $erreurs;
     }
 

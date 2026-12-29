@@ -26,6 +26,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET'){
     if ($date_sortie !== '' && $date_retour !== '' && $date_retour < $date_sortie) {
         $erreurs[] = 'Le retour prévu doit être après la date de sortie.';
     }
+	if ($date_sortie !== '' && $date_retour !== '' && $date_retour > date('Y-m-d', strtotime($date_sortie . ' +14 days'))) {
+		$erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+	}
 	if($date_retour < $date_sortie){
 		$erreur = 'Vérifiez les dates.';
 	}
