@@ -22,12 +22,12 @@ class EquipementController extends Controller
             'etats'       => Equipement::ETATS,
             'q'           => $q,
             'etat'        => $etat,
-        ], 'Équipements');
+        ], 'Ã‰quipement');
     }
 
     public function detail(int $id): void
     {
-        $equipement = Equipement::trouver($id) ?: $this->erreur(404, 'Équipement introuvable.');
+        $equipement = Equipement::trouver($id) ?: $this->erreur(404, 'Ã‰quipement introuvable.');
 
         $this->vue('detail', [
             'equipement' => $equipement,

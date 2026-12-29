@@ -54,6 +54,11 @@ class Pret
             ->date('date_retour', "La date de retour prévu n'est pas valide.");
         $erreurs = $v->erreurs();
 		
+		if (!Equipement::estDisponible($valeurs['id'])) {
+			$erreurs[] = 'Choisissez un équipement disponible.';
+		}
+
+		
 		 if ($v->estValide('date_sortie') && $v->estValide('date_retour')) {
             $sortie = new DateTime($valeurs['date_sortie']);
             $retour = new DateTime($valeurs['date_retour']);
