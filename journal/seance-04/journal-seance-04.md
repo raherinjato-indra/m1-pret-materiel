@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU000075 |
 | **Nom et prénom** | RAHERINJATO Indra |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 1,5j |
 | **Dépôt public** | https://github.com/raherinjato-indra/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
@@ -33,12 +33,12 @@ SQL direct avec les actions
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 0.5 | 1 | debut céation de l'arborescence, modification des classes Database.php et Equipement.php, accès DB et prise de donnée  | | |
+| 2 | 2 | chargeur automatique et point d'entrée, config.php, index.php,autoload.php, Request.php, un petit essai.php | comprendre comment ca va fonctionner | |
+| 6 | 3 | rajout des méthodes dans Request.php, modification du Router.php, Création de Controller.php, AccueilController, EquipementController, PretController, Pret.php, mettre en place le squelette et tout tester petit à petit  | comprendre comment on va proceder. | Implementer les fonctions et remplir petit à petit tout ce qui manquent, tester petit à petit |
+| 2.5 | 4 | création du test modulaire | mise en place du scénario de test | Bien réfléchir à ce que le ficher test se composera |
+| 0.7 | 5 | mesurer la séparatio | | |
+| 1 | 6 | Défi A, création de la validation et rajout des fonctions pour pouvoir gérer le formulaire de pret |  | |
 
 ### Questions posées par le TP
 
