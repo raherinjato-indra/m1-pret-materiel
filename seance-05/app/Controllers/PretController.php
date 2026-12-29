@@ -8,7 +8,7 @@ class PretController
 {
     public function formulaire(string $id = '0'): void
     {
-        $this->afficher(['id' => (int) $id] + $this->valeurs(), []);
+        $this->afficherFormulaire(['id' => (int) $id] + $this->valeurs(), []);
     }
 
     public function enregistrer(): void
@@ -16,7 +16,7 @@ class PretController
         $valeurs = $this->valeurs();
         $erreurs = Pret::valider($valeurs);
         if ($erreurs) {
-            $this->afficher($valeurs, $erreurs);
+            $this->afficherFormulaire($valeurs, $erreurs);
             return;
         }
 
@@ -59,9 +59,9 @@ class PretController
         ];
     }
 
-    private function afficher(array $valeurs, array $erreurs): void
+    private function afficherFormulaire(array $valeurs, array $erreurs): void
     {
-        vue('formulaire', $valeurs + [
+        afficher('formulaire', $valeurs + [
             'equipements' => Equipement::disponibles(),
             'erreurs'     => $erreurs,
         ], 'Nouveau prêt');

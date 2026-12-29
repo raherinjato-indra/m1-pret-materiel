@@ -25,7 +25,7 @@ function dateFr(?string $date): string
     return $date ? date('d/m/Y', strtotime($date)) : '';
 }
 
-function vue(string $gabarit, array $donnees, string $titre): void
+function afficher(string $gabarit, array $donnees, string $titre): void
 {
     // le gabarit est placé dans $contenu, puis affiché par la mise en page
     Flight::render($gabarit, $donnees, 'contenu');
@@ -61,7 +61,7 @@ function rediriger(string $chemin): never
 function erreur(int $code, string $message): never
 {
     ob_start();
-    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+    afficher('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
     Flight::halt($code, ob_get_clean());
     exit;
 }

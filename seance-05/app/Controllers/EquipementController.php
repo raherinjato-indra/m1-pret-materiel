@@ -17,7 +17,7 @@ class EquipementController
             $equipements = array_filter($equipements, fn (array $eq) => $eq['etat'] === $etat);
         }
 
-        vue('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'etats'       => Equipement::ETATS,
             'q'           => $q,
@@ -30,7 +30,7 @@ class EquipementController
         $id = (int) $id; // Flight transmet les paramètres en texte
         $equipement = Equipement::trouver($id) ?: erreur(404, 'Équipement introuvable.');
 
-        vue('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets'      => Pret::deEquipement($id),
         ], $equipement['designation']);

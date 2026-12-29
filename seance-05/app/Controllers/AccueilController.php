@@ -12,6 +12,6 @@ class AccueilController
             $etats[$etat] = classe_etat($etat);
         }
 
-        vue('accueil', ['etats' => $etats, 'totaux' => Equipement::decompte()], 'Tableau de bord');
+        afficher('accueil', ['etats' => $etats, 'totaux' => Equipement::decompte()], 'Tableau de bord');
     }
 }
