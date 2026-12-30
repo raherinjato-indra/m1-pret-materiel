@@ -224,7 +224,7 @@ Non utilité: Pour les personnes qui commencent à étudier du HTML.
 - **Une notion maintenant claire** : Framework: une architecture prédéfinie, des composants réutilisables, convention de développement. 
 - **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : plein de fichiers et codes dans vendor/
-- **Part du travail assistée par l'IA** (estimation en %) : 10%
+- **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
   1.
   2.
