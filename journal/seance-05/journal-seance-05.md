@@ -151,7 +151,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 - **Défi choisi** (A, B, C ou D) : A
 - **Démarche suivie** : Creation ApiController et rajout route
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Résultat** (captures dans `journal/seance-05/captures/`) : Defi A 1.png Defi A 2. Defi A 3.png
 - **Limites constatées** : On a juste fait un GET pour les equipements. Le reste à implementer si voulu
 
 ---
@@ -187,10 +187,10 @@ Non utilité: Pour les personnes qui commencent à étudier du HTML.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Framework: une architecture prédéfinie, des composants réutilisables, convention de développement. 
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : plein de fichiers et codes dans vendor/
+- **Part du travail assistée par l'IA** (estimation en %) : 10%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
   1.
   2.
