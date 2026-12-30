@@ -1,7 +1,0 @@
-# Production : le code vient de l'image, rien n'est monté depuis la machine
-services:
-  web:
-    image: pret-materiel:1.0
-    ports:
-      - "80:80"
-    restart: unless-stopped

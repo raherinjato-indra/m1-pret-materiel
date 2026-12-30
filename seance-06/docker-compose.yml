@@ -2,13 +2,12 @@
 services:
   web:
     build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_FILE: /var/www/html/data/pret.sqlite
     volumes:
-      - donnees:/var/www/html/data   # la base SQLite est conservée
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
+      - donnees:/var/www/html/data
 
 volumes:
   donnees:
