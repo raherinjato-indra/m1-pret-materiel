@@ -109,9 +109,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : A la Fin
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
+- **Prompt envoyé** : Vérifier mon code
 - **Réponse retenue (résumé)** :
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
@@ -149,10 +149,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) : A
-- **Démarche suivie** : Creation ApiController et rajout route
-- **Résultat** (captures dans `journal/seance-05/captures/`) : Defi A 1.png Defi A 2. Defi A 3.png
-- **Limites constatées** : On a juste fait un GET pour les equipements. Le reste à implementer si voulu
+- **Défi choisi** (A, B, C ou D) : A, B
+- **Démarche suivie** : Creation ApiController et rajout route, voir doc de Flight::group 
+- **Résultat** (captures dans `journal/seance-05/captures/`) : Defi A 1.png Defi A 2. Defi A 3.png Defi B 1.png Defi B2.png
+- **Limites constatées** : A: On a juste fait un GET pour les equipements. Le reste à implementer si voulu. B: Limites encore inconnu
 
 ---
 
