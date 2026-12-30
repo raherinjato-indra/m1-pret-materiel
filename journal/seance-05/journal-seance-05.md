@@ -226,9 +226,9 @@ Non utilité: Pour les personnes qui commencent à étudier du HTML.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : plein de fichiers et codes dans vendor/
 - **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
+  1. telecharger l'installeur 
+  2. installation element linux  pour windows (powershell: wsl --install)
+  3. installer l'installeur
 - **Question à poser en début de séance 6** :
 
 ### Niveau perçu après la séance
