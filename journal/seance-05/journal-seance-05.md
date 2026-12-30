@@ -41,7 +41,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 4 | 3 | Migration vers Flight et supperssion des fichiers plus utilisés après migration | Erreur 500 | comprendre d'où vient l'erreur, corriger petit à petit et toujours avoir une doc de Flight sous la main |
 | 0.5 | 4 | Comparaison de code | | |
 | 0.3 | 5 | Lire le code Flight, chercher dans le code les questions posées | |  |
-| | 6 | | | |
+| 1 | 6 | Defi A creation mini API et B utiliser le regrouppage de route | | |
 
 ### Questions posées par le TP
 
