@@ -36,11 +36,11 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 0.5 | 1 | installer composer, mise en place de composer.json | | |
-| 2 | 2 | installation flight | Erreurs 500, recherche de la doc | https://github.com/flightphp/core https://docs.flightphp.com/en/v3/install/ |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
+| 0.5 | 1 | Installer composer, mise en place de composer.json | | |
+| 2 | 2 | Installation Flight | Erreurs 500, recherche de la doc | https://github.com/flightphp/core https://docs.flightphp.com/en/v3/install/ |
+| 4 | 3 | Migration vers Flight et supperssion des fichiers plus utilisés après migration | Erreur 500 | comprendre d'où vient l'erreur, corriger petit à petit et toujours avoir une doc de Flight sous la main |
+| 0.5 | 4 | Comparaison de code | | |
+| 0.3 | 5 | Lire le code Flight, chercher dans le code les questions posées | |  |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -57,6 +57,21 @@ La differnece entre composer install et update: composer install installe les ve
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
 > Réponse :
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | Request::methode(), chemin() | Flight::request()->method, ->url | 10 |
+| Correspondance des routes | Boucle et preg_match dans Router | Flight::route() | 30 |
+| Paramètres d'URL | Captures nommées, array_filter, intval | @id:[0-9]+, conversion par (int) | 3 |
+| Lecture de GET et POST | Request::get(), post() | request()->query, ->data, avec champ_post() | 15 |
+| Rendu des vues | Controller::vue() | afficher() avec Flight::render() | 3 |
+| Réponses 404 et 405 | $controleur = new Controller($requete); if ($chemin_connu) { $controleur->erreur(405, 'Méthode non autorisée pour cette adresse.');}$controleur->erreur(404, 'Page introuvable.'); | notFound 405 automatique | 5 |
+| Redirection | header() et exit | Flight::redirect() | 0 |
+| Chargement des classes | app/autoload.php | Autoload de Composer | 13 |
+
+> Flight prend en charge la lecture de la requête, la traduction des routes et leurs paramètres, le rendu des gabarits, les réponses 404 et 405 et les redirections. 
+> Autoload est assuré par Composer. 
+> Il me reste à faire: les modèles, le SQL, la validation, les gabarits HTML, les divers Controllers, les messages en session, les tests. 
+> Le framework réduit les charges techniques mais il faut connaître ses fonctionnalités existantes, ses comportements, ses failles, comment il va subvenir au besoin, sa communauté (docs, popularité, ...), les alternatives.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
@@ -68,22 +83,23 @@ La differnece entre composer install et update: composer install installe les ve
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200 | |
+| `GET /equipements/2` | 200 | |
+| `GET /equipements/abc` | 404 | |
+| `GET /equipements/999` | 404 | |
+| `POST /prets/nouveau` avec des données invalides | 200  | |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 | |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 | |
+| `php tests/modeles.php` | Échecs : 0 | |
 
 ---
 
+
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : Route.php matchUrl() ligne 151 à 162
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 de Engine.php _methodNotFound(Route $route): void
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 de Engine.php _redirect(string $url, int $code = 303): void 
 
 ---
 
@@ -133,10 +149,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Creation ApiController et rajout route
 - **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : On a juste fait un GET pour les equipements. Le reste à implementer si voulu
 
 ---
 
@@ -144,27 +160,28 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer s'occupe des dependences.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> On versionne composer.lock pour que les usagers du code puisse installer la bonne version des dépendances. On ne versionne pas vendor/ car c'est le dossier qui contient les codes téléchargés automatiquements par composer après un composer install.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight::route() exemple  Flight::route('GET /equipements/@id:[0-9]+', [EquipementController::class, 'detail']);
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+>  Flight renvoir un string en parametre pour les Controlleurs.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les modèles, les différents controlleurs: PretController, EquipementController,...
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Utilité: Fournit déjà des fonctionnalités comme la gestion des requêtes, réduit le code à écrire.
+Non utilité: Pour les personnes qui commencent à étudier du HTML.
 
 ---
 
@@ -184,11 +201,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | X | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | X | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | X | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | X | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | X | ☐ |
 
 ---
 
