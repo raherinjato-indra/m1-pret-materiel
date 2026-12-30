@@ -113,7 +113,41 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** : Vérifier mon code
 - **Réponse retenue (résumé)** :
+Les pages, les prêts, le groupe de routes, l’API et les tests des modèles fonctionnent.
+
+Aucun journal n’est écrit : data/acces.log n’est pas créé.
+notFound a disparu : 
+
+Entre session_start(); et require RACINE . '/config/routes.php';, remettez :
+
+php
+// Filtre : journalise chaque requête
+Flight::before('start', function (): void {
+    register_shutdown_function(function (): void {
+        $ligne = sprintf("%s %s %s %d\n", date('Y-m-d H:i:s'),
+            Flight::request()->method, Flight::request()->url, http_response_code());
+        file_put_contents(RACINE . '/data/acces.log', $ligne, FILE_APPEND | LOCK_EX);
+    });
+});
+
+Flight::map('notFound', function (): void {
+    if (str_starts_with(Flight::request()->url, '/api/')) {
+        Flight::json(['erreur' => 'Ressource introuvable.'], 404);
+        return;
+    }
+    erreur(404, 'Page introuvable.');
+});
+
+
+Supprimez Flight::set('flight.debug', true);, qui affiche le détail des erreurs aux visiteurs.
+Supprimez les quatre routes en commentaire dans config/routes.php, remplacées par le groupe.
+
+Vérifiez ensuite en ouvrant /equipements/abc : vous devez voir votre page d’erreur, et une ligne avec 404 dans data/acces.log.
 - **Réponse rejetée ou modifiée, avec la raison** :
+Supprimez Flight::set('flight.debug', true);, qui affiche le détail des erreurs aux visiteurs.
+Supprimez les quatre routes en commentaire dans config/routes.php, remplacées par le groupe.
+> j'en ai encore besoin pour mon prochain seance peut etre
+
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
