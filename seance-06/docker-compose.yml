@@ -8,6 +8,13 @@ services:
       DB_FILE: /var/www/html/data/pret.sqlite
     volumes:
       - donnees:/var/www/html/data
+    healthcheck:
+      # localhost et port 80 : on teste depuis l'intérieur du conteneur
+      test: ["CMD", "curl", "-f", "-s", "-o", "/dev/null", "http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
 volumes:
   donnees:
