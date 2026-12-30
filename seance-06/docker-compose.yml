@@ -1,0 +1,14 @@
+# Configuration commune au développement et à la production
+services:
+  web:
+    build: .
+    volumes:
+      - donnees:/var/www/html/data   # la base SQLite est conservée
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  donnees:

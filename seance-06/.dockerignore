@@ -1,0 +1,9 @@
+# Git et documentation
+.git
+.gitignore
+
+# Dépendances locales et caches
+vendor/
+
+# Fichiers sensibles ou locaux
+data/

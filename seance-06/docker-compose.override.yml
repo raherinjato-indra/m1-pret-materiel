@@ -1,0 +1,11 @@
+# Développement : chargé automatiquement par « docker compose up »
+services:
+  web:
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html                  # le code modifié est visible aussitôt
+      - vendor:/var/www/html/vendor      # garde les dépendances de l'image
+
+volumes:
+  vendor:
